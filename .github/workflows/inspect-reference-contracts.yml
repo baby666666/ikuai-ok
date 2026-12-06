@@ -1,0 +1,56 @@
+name: Inspect NativeRouting source contracts
+on:
+  push:
+    branches: ['dev/318-nativerouting-mobile']
+    paths: ['.github/workflows/inspect-reference-contracts.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Fetch and inspect reference docs (no execution)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh release download v1.0 --repo baby666666/test --pattern NativeRouting-1.0-Formal-AI-Rebuild.tar.gz
+          echo 'e5143e12fbc8eaccaeab89fae07b36c3b68714ccb19d74975b49d078e4ff40c5  NativeRouting-1.0-Formal-AI-Rebuild.tar.gz' | sha256sum -c -
+          python3 - <<'PY'
+          import tarfile, re, hashlib, json
+          from pathlib import PurePosixPath
+          archive = 'NativeRouting-1.0-Formal-AI-Rebuild.tar.gz'
+          prefix = 'NativeRouting-1.0-Formal-AI-Rebuild/'
+          docs = {'AI_START.md','source/AI_START.md','source/README.md','source/docs/BUILD.md','source/docs/ROUTING-ORDER.md','source/docs/TESTING.md','source/docs/WG-ROLE-TESTING.md','source/materials/web-src/README.md'}
+          scripts = {'init_plugins.sh','plugin_ctpanel.sh','plugin_pgstore.sh','plugins.sh','wireguard.sh','wg_dns_split.sh','strict_policy.sh'}
+          with tarfile.open(archive, 'r:gz') as tf:
+              members = {m.name: m for m in tf.getmembers() if m.isfile()}
+              for path in sorted(docs):
+                  m = members[prefix + path]
+                  assert m.size <= 65536
+                  s = tf.extractfile(m).read().decode('utf-8')
+                  # Do not log embedded PEM blocks, credential values, or private keys.
+                  s = re.sub(r'-----BEGIN [^-\n]+-----.*?-----END [^-\n]+-----', '[redacted PEM]', s, flags=re.S)
+                  print('=== DOC', path, '===')
+                  for line in s.splitlines():
+                      if re.search(r'(?i)(private[_ -]?key|password|passwd|secret|token)\s*[:=]',line):
+                          print('[redacted credential-related line]')
+                      else:
+                          print('  '+line[:2000])
+              print('=== SOURCE FILE INVENTORY ===')
+              for path,m in sorted(members.items()):
+                  rel = path.removeprefix(prefix)
+                  if (rel.startswith('source/materials/web-src/') or rel.startswith('source/materials/native-src/') or rel.startswith('source/materials/firmware/') or rel.startswith('source/tools/')) and re.search(r'\.(?:c|h|go|js|ts|css|html|sh|py|json|sql|vue|md)$',rel) and m.size <= 2000000:
+                      print(rel, m.size)
+              print('=== SELECTED SCRIPT CONTRACTS ===')
+              for path,m in sorted(members.items()):
+                  if PurePosixPath(path).name in scripts and '/port-3726/files/usr/ikuai/script/' in path:
+                      data = tf.extractfile(m).read()
+                      s = data.decode('utf-8')
+                      functions = sorted(set(re.findall(r'(?m)^\s*(?:function\s+)?([A-Za-z_]\w*)\s*\(\s*\)\s*\{',s)))
+                      print(PurePosixPath(path).name, len(data), hashlib.sha256(data).hexdigest(), 'functions=', json.dumps(functions))
+          PY

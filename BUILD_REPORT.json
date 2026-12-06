@@ -1,0 +1,2108 @@
+{
+  "version": "4.0.318",
+  "official_build": "202611301429",
+  "packaging_date": "2026-12-05",
+  "source": {
+    "version": "4.0.318",
+    "firmwareid": "10002",
+    "build": "202611301429",
+    "filename": "iKuai8_x64_4.0.318_Enterprise_Build202611301429.bin",
+    "bytes": 42740625,
+    "sha256": "c4fa523476785c4112dda48e36805c16d3460ec71673676a3a4975ef65176d78",
+    "modified": false,
+    "discovery": "Native upgrade/check_newest_ver from a disposable locally installed 10002 / 4.0.317 VM",
+    "delivery": "Official signed-download API using the VM own identity and update client certificate from the supplied official 4.0.317 firmware; server certificate and hostname verification enabled",
+    "native_download_attempt": "Timed out; no incomplete file was used",
+    "delivery_hostname": "fw-download.ikuai8.com",
+    "container_length_md5_sha256_prefix_verified": true,
+    "original_two_RSA_signatures_verified": true,
+    "original_guarded_decryption_verified_to_unpack": true,
+    "rootfs_sha256": "21d90d658b49012f39c3d8171619340ce064393318b0f5479f002908663fdf2c",
+    "vmlinux_sha256": "cbf592b56cbf36af9968b1ac2255f77fe99a9c375ef20cada1cd9c721dea18e6",
+    "extracted_session_tokens_or_build_signing_private_key_included": false
+  },
+  "repository": "https://github.com/baby666666/ikuai-ok",
+  "release": "https://github.com/baby666666/ikuai-ok/releases/tag/v4.0.318-plugins-localauth",
+  "features": [
+    "Local authorization for both IDs",
+    "Plugin control panel 1.4.1",
+    "Plugin store 2.0.5",
+    "Native 4.0.318 management interface",
+    "CNB+ghfast and raw GitHub+direct one-command installation"
+  ],
+  "kernel": {
+    "original_vmlinux_sha256": "cbf592b56cbf36af9968b1ac2255f77fe99a9c375ef20cada1cd9c721dea18e6",
+    "modified_vmlinux_sha256": "15e714119573e32e17b07ca0a25b285d7fe7690394f09e7382c0d6b773eece74",
+    "vmlinuz_sha256": "2cef4334af77b8c17f1089f7145528d76c8e3569a979b5edd0d8afbb26f9c7ea",
+    "public_key_fingerprint": "a782bb81ffc6812ad55b09f4c17f8c2c622789ba42e0bf224f8ce7919b7e7bfc",
+    "kernel_diff": "Only embedded RSA public key; same 4.0.318 kernel, recompressed with updated bzImage CRC",
+    "bytes_identical_after_reverting_public_key": true
+  },
+  "original_firmware_verification": {
+    "format": "IKMF version 3; 660-byte trailer",
+    "firmware_sha256": "c4fa523476785c4112dda48e36805c16d3460ec71673676a3a4975ef65176d78",
+    "source": "Native 4.0.317 10002 VM update metadata; actual BIN fetched through official sign-url API with the same VM identity and original firmware mTLS materials, with server TLS validation",
+    "rootfs_image_sha256": "21d90d658b49012f39c3d8171619340ce064393318b0f5479f002908663fdf2c",
+    "vmlinux_sha256": "cbf592b56cbf36af9968b1ac2255f77fe99a9c375ef20cada1cd9c721dea18e6",
+    "symbol_kernel_sha256": "8ed012e7d2860f9ce2786fbac36524f64ff643bf3938aa13e3136854bce08dd5",
+    "xz_integrity": "passed",
+    "release": "PORTAL=portal.ikuai8-wifi.com\nFIRMWAREID=10002\nFIRMWARENAME=IK-RouterOS\nGITCOMMIT=64c8375\nLINUX_VERSION=5.10.194\nKERNEL_PATCHVER=5.10\nVERSION=4.0.318\nVERSION_NUM=400000318\nBUILD_DATE=202611301429\nMODELTYPE=X86ENT\nARCH=x86\nSYSBIT=x64\nDEFAULT_IP=192.168.9.1\nENTERPRISE=Enterprise\nSUPPORT_VCACHE=true\nSUPPORT_I18N=true\nSUPPORT_FAST=1\nSUPPORT_TASK_QUEUE=true\nVERSTRING=\"4.0.318 x64 Enterprise Build202611301429\"\n",
+    "crc": "b3808872",
+    "legacy_runtime_tag": "702210749d0683bc0de3da53abf4c064",
+    "plaintext_sha256": "4c15e43cdf390e7b7eeae0110fb172e028e6e6cd52009aaf4c652bf6c3a15b97",
+    "verified_to_unpack": true,
+    "rsa_checks": [
+      "f1b5984a4d43a52c6c0eae63b1560a9ddc1bb40f36cee7b0e7edb275f91268ac",
+      "a1562be737c0f7934113c14ecff5184fb2fbb5532982669ff9eaf32870c4a905"
+    ],
+    "cipher_calls": [
+      {
+        "mask1": "0000000000000000000000000000000000000000000000000000000000000000",
+        "mask2": "0000000000000000000000000000000000000000000000000000000000000000",
+        "size": 34741300
+      },
+      {
+        "mask1": "7e00fb93a0086d6c1be2c430422b05793aad569b04baeedd8a8269858a3ca957",
+        "mask2": "7e00fb93a0086d6c1be2c430422b05793aad569b04baeedd8a8269858a3ca957",
+        "size": 34741300
+      }
+    ]
+  },
+  "cryptographic_negative_tests": {
+    "rsa_signature_bit_flip": {
+      "rejected": true,
+      "reason": "RSA check failed"
+    },
+    "legacy_runtime_tag_bit_flip": {
+      "rejected": true,
+      "reason": "Legacy runtime tag mismatch"
+    },
+    "plaintext_hash_bit_flip": {
+      "rejected": true,
+      "reason": "Signed plaintext SHA256 mismatch"
+    },
+    "plaintext_crc_bit_flip": {
+      "rejected": true,
+      "reason": "Rootfs CRC mismatch"
+    },
+    "valid_signatures_but_wrong_plaintext_hash": {
+      "rejected": true,
+      "reason": "Kernel verification failure 0xffffffff81be9ed2 b'\\x00L\\x80\\xcd\\xef\\xbb]\\x10\\xda\\x90j\\xc7<6\\x13\\xa64.D;\\x00IV\\xed~;$L\\xfe\\x00\\xfe\\xff\\xe9\\x92\\x86es\\x1cmj\\x8f\\x94g0\\x83\\x08\\xca\\xfe\\xba\\x00=\\xe0\\x98t\\xb3\\x88\\xe6I\\x19\\x88\\xd0\\xc3`~\\xae\\x1fWi\\x0e\\x00\\xfe\\xff\\xe9\\x92\\x86es\\x1cmj'"
+    },
+    "notes": {
+      "legacy_tag": "Independent plaintext-to-trailer recomputation; ik_core postboot check is not emulated.",
+      "wrong_hash": "Guest guarded verifier runs both decrypt passes and rejects before rootfs unpack; both RSA signatures are valid.",
+      "boot_tested": false
+    }
+  },
+  "plugin_overlay": {
+    "official_rootfs_sha256": "21d90d658b49012f39c3d8171619340ce064393318b0f5479f002908663fdf2c",
+    "files": 31,
+    "function_symlinks": {
+      "usr/ikuai/function/plugins": "../script/plugins.sh",
+      "usr/ikuai/function/init_plugins": "../script/init_plugins.sh",
+      "usr/ikuai/function/plugin_ctpanel": "../script/plugin_ctpanel.sh",
+      "usr/ikuai/function/plugin_pgstore": "../script/plugin_pgstore.sh",
+      "usr/ikuai/function/ikmessages": "../script/ikmessages.sh"
+    },
+    "checks": [
+      {
+        "path": "usr/bin/chrootmgt",
+        "check": "bash syntax",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/script/cloud_remote_guard.sh",
+        "check": "bash syntax",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/script/init_plugins.sh",
+        "check": "bash syntax",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/script/plugin_ctpanel.sh",
+        "check": "bash syntax",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/script/plugin_pgstore.sh",
+        "check": "bash syntax",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/script/plugins.sh",
+        "check": "bash syntax",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/www/static/css/element.css.gz",
+        "check": "gzip integrity and matching uncompressed data",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/www/static/css/plugin.css.gz",
+        "check": "gzip integrity and matching uncompressed data",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/www/static/js/element.js.gz",
+        "check": "gzip integrity and matching uncompressed data",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/www/static/js/plugin.js.gz",
+        "check": "gzip integrity and matching uncompressed data",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/www/static/js/vue.js.gz",
+        "check": "gzip integrity and matching uncompressed data",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/script/rc",
+        "check": "bash syntax",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/script/utils/monitor_process.sh",
+        "check": "bash syntax",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/script/register.sh",
+        "check": "bash syntax",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/script/ikmessages.sh",
+        "check": "bash syntax",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/www/static/js/workspace-tHE-Mqug.js.gz",
+        "check": "gzip integrity and matching uncompressed data",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/www/static/js/index-DlW6M3iE.js.gz",
+        "check": "gzip integrity and matching uncompressed data",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/www/static/js/workspace-tHE-Mqug.js",
+        "check": "JavaScript syntax",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/www/static/js/index-DlW6M3iE.js",
+        "check": "JavaScript syntax",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/www/static/js/plugin.js",
+        "check": "JavaScript syntax",
+        "passed": true
+      },
+      {
+        "path": "usr/ikuai/www/static/js/vue.js",
+        "check": "JavaScript syntax",
+        "passed": true
+      }
+    ],
+    "shell_syntax_checker": "GNU bash, version 5.2.37(1)-release (aarch64-apple-darwin27.0.0)",
+    "minimal_patch_checks": [
+      {
+        "path": "usr/ikuai/www/static/js/workspace-tHE-Mqug.js",
+        "official_compressed_path": "usr/ikuai/www/static/js/workspace-tHE-Mqug.js.gz",
+        "official_sha256": "a0e0508807654533e82204109cd882181ca73fb7bc01a24db113934d91eafeb1",
+        "patched_sha256": "449e86fb84aa9fb59d0fad76606fbe482e739092dd0a579dce2f9e7f5b04a70a",
+        "exact_official_bundle_restored_after_reversing_documented_edits": true,
+        "edit_count": 2,
+        "edits": [
+          {
+            "before": "path:\"/ftpService\"}]",
+            "after": "path:\"/ftpService\"},{key:\"plugins\",label:\"插件管理\",iconName:\"applicationMarket\",path:\"/plugins\"}]",
+            "reason": "Plugin navigation or iframe route"
+          },
+          {
+            "before": "setTimeout(()=>{document.body.removeChild(document.getElementById(\"GUIDE_ANIMATION\")),i.replace(i.path,{state:{isFirstQuickStart:!1}})},600)",
+            "after": "setTimeout(()=>{const e=window.location.hash.slice(1).split(/[?#]/,1)[0]||\"/\";document.getElementById(\"GUIDE_ANIMATION\")&&document.body.removeChild(document.getElementById(\"GUIDE_ANIMATION\")),(e.startsWith(\"/\")||e.startsWith(\".\")?e:\"/\"+e)===i.path&&i.replace(i.path,{state:{isFirstQuickStart:!1}})},600)",
+            "reason": "Guard delayed guide node removal and avoid navigating to a stale captured route"
+          }
+        ],
+        "injection": "path:\"/ftpService\"},{key:\"plugins\",label:\"插件管理\",iconName:\"applicationMarket\",path:\"/plugins\"}]",
+        "anchor": "path:\"/ftpService\"}]"
+      },
+      {
+        "path": "usr/ikuai/www/static/js/index-DlW6M3iE.js",
+        "official_compressed_path": "usr/ikuai/www/static/js/index-DlW6M3iE.js.gz",
+        "official_sha256": "6c1ea7283a7333221af8fdf4302d1f26c9c038530f412524372700a6fc0317b8",
+        "patched_sha256": "1335f352ec12fc73fc61129fe01af34d400d3df777963bf57dba116366f5e20a",
+        "exact_official_bundle_restored_after_reversing_documented_edits": true,
+        "edit_count": 1,
+        "edits": [
+          {
+            "before": "children:[{index:!0,path:\"/systemOverview\"",
+            "after": "children:[{path:\"/plugins\",element:x.jsx(\"iframe\",{src:\"/plugins/index.html\",title:\"插件管理\",style:{width:\"100%\",height:\"calc(100vh - 96px)\",border:0,background:\"#fff\"}}),handle:{primarySelectedKeys:[\"plugins\"],secondarySelectedKeys:[],mobileAdapted:!0,pageHeader:{layoutTitle:\"插件管理\",title:\"插件管理\"}}},{index:!0,path:\"/systemOverview\"",
+            "reason": "Plugin navigation or iframe route"
+          }
+        ],
+        "injection": "children:[{path:\"/plugins\",element:x.jsx(\"iframe\",{src:\"/plugins/index.html\",title:\"插件管理\",style:{width:\"100%\",height:\"calc(100vh - 96px)\",border:0,background:\"#fff\"}}),handle:{primarySelectedKeys:[\"plugins\"],secondarySelectedKeys:[],mobileAdapted:!0,pageHeader:{layoutTitle:\"插件管理\",title:\"插件管理\"}}},{index:!0,path:\"/systemOverview\"",
+        "anchor": "children:[{index:!0,path:\"/systemOverview\""
+      }
+    ],
+    "official_script_preservation": [
+      {
+        "path": "usr/ikuai/script/ikmessages.sh",
+        "official_sha256": "842e8dba15b8282e5aef0fe762acbebe14711a299365b2a3c706a78e5e342c7e",
+        "exact_official_file_restored_after_reversing_documented_edits": true
+      },
+      {
+        "path": "usr/ikuai/script/rc",
+        "official_sha256": "a08fc103b09178fd8f02cdf6059e639da10761a1a43418f7f22714cfe0b7c245",
+        "exact_official_file_restored_after_reversing_documented_edits": true
+      },
+      {
+        "path": "usr/ikuai/script/register.sh",
+        "official_sha256": "ffdc24529e034fdbf8f1b1307179447bfb65c90ed9b8f10208d2e742384e3d37",
+        "exact_official_file_restored_after_reversing_documented_edits": true
+      },
+      {
+        "path": "usr/ikuai/script/utils/monitor_process.sh",
+        "official_sha256": "f20e58e3107a714e24588cd5a93d0e62f6b510aec38153f300ec41367eb64993",
+        "exact_official_file_restored_after_reversing_documented_edits": true
+      },
+      {
+        "path": "usr/openresty/lua/lib/webman.lua",
+        "official_sha256": "4dd6a20829f1a20ca105610790b6bb5868c1b5d4741bbd19d671404099b751b6",
+        "exact_official_file_restored_after_reversing_documented_edits": true
+      }
+    ],
+    "official_menu_entries_preserved": true,
+    "standalone_source_manifest_sha256": "4f4ae48e6db293dbd749927c1454485dcc950fc1abd69adbb981850ed2589c0c",
+    "target_version": "4.0.318",
+    "official_release_sha256": "318130ae9372363b31aa8deefebd45b208233100f2595971fc98a44778cbdd6c",
+    "plugin_api_tests": [
+      {
+        "name": "4.x success envelope",
+        "passed": true
+      },
+      {
+        "name": "4.x application failure envelope remains detectable by the caller",
+        "passed": true
+      },
+      {
+        "name": "legacy success envelope",
+        "passed": true
+      },
+      {
+        "name": "invalid JSON invokes error callback",
+        "passed": true
+      },
+      {
+        "name": "HTTP failure invokes error callback",
+        "passed": true
+      },
+      {
+        "name": "connection failure invokes error callback",
+        "passed": true
+      },
+      {
+        "name": "timeout invokes error callback",
+        "passed": true
+      }
+    ],
+    "boot_tested": false,
+    "browser_tested": false,
+    "explicit_plugin_page_title": {
+      "layoutTitle": "插件管理",
+      "title": "插件管理",
+      "verified_against_official_318_workspace_title_resolution": true,
+      "official_resolution_excerpt": "layoutTitle)||a[8]!==(null==Y?void 0:Y.title)||a[9]!==te||a[10]!==r?(ne=(null==Y?void 0:Y.layoutTitle)||te||(null==Y?void 0:Y.title)||r(\"/systemOverview.title",
+      "official_literal_title_excerpt": "\"string\"==typeof ae&&ae.startsWith(\"/\")?r(ae):ae",
+      "workspace_bundle": "workspace-tHE-Mqug.js",
+      "index_bundle": "index-DlW6M3iE.js",
+      "index_sha256": "1335f352ec12fc73fc61129fe01af34d400d3df777963bf57dba116366f5e20a",
+      "index_gzip_sha256": "5084b5da85a15792e26559fa600308d9b1712246ebbdbb26b7bfa5892ed52f07"
+    },
+    "firstboot_hook": {
+      "after_official_oem_boot_begin": true,
+      "before_lan_and_wan_configuration_load": true,
+      "requires_developer_mode_and_executable_initializer": true,
+      "initializer_path": "/etc/mnt/ikuai_firstboot.sh",
+      "line": 419
+    },
+    "native_guide_cleanup_guard": {
+      "bundle": "usr/ikuai/www/static/js/workspace-tHE-Mqug.js",
+      "before": "setTimeout(()=>{document.body.removeChild(document.getElementById(\"GUIDE_ANIMATION\")),i.replace(i.path,{state:{isFirstQuickStart:!1}})},600)",
+      "after": "setTimeout(()=>{const e=window.location.hash.slice(1).split(/[?#]/,1)[0]||\"/\";document.getElementById(\"GUIDE_ANIMATION\")&&document.body.removeChild(document.getElementById(\"GUIDE_ANIMATION\")),(e.startsWith(\"/\")||e.startsWith(\".\")?e:\"/\"+e)===i.path&&i.replace(i.path,{state:{isFirstQuickStart:!1}})},600)",
+      "delay_ms_unchanged": 600,
+      "same_route_state_cleanup_unchanged": true,
+      "changed_route_and_state_left_untouched": true,
+      "current_hash_pathname_excludes_query_and_secondary_fragment": true,
+      "hash_path_default_and_prefix_match_official_hash_history": true,
+      "behavior_tests": {
+        "original_missing_node_reproduces_error": {
+          "removed": 0,
+          "replaced": 0,
+          "delay": 600,
+          "error": "TypeError: removeChild target is not a Node"
+        },
+        "original_existing_node": {
+          "removed": 1,
+          "replaced": 1,
+          "delay": 600,
+          "error": null
+        },
+        "original_changed_route_reproduces_stale_navigation": {
+          "removed": 1,
+          "replaced": 1,
+          "delay": 600,
+          "error": null
+        },
+        "fixed_missing_node_preserves_route_cleanup": {
+          "removed": 0,
+          "replaced": 1,
+          "delay": 600,
+          "error": null
+        },
+        "fixed_existing_node_preserves_behavior": {
+          "removed": 1,
+          "replaced": 1,
+          "delay": 600,
+          "error": null
+        },
+        "changed_route_missing_node_no_navigation": {
+          "removed": 0,
+          "replaced": 0,
+          "delay": 600,
+          "error": null
+        },
+        "changed_route_existing_node_no_navigation": {
+          "removed": 1,
+          "replaced": 0,
+          "delay": 600,
+          "error": null
+        },
+        "same_route_query_fragment_uses_pathname": {
+          "removed": 1,
+          "replaced": 1,
+          "delay": 600,
+          "error": null
+        },
+        "changed_route_query_fragment_no_navigation": {
+          "removed": 1,
+          "replaced": 0,
+          "delay": 600,
+          "error": null
+        },
+        "same_route_missing_slash_matches_official_hash_history": {
+          "removed": 1,
+          "replaced": 1,
+          "delay": 600,
+          "error": null
+        },
+        "passed": true
+      }
+    },
+    "official_reset_cleanup": {
+      "exact_official_function_preserved": true,
+      "cleanup_commands": [
+        "rm -f $IK_DIR_CONF/reset_default.flag",
+        "rm /etc/mnt/deve.sh >/dev/null 2>&1",
+        "rm /etc/mnt/data/dpi_watchdog >/dev/null 2>&1",
+        "rm /etc/mnt/data/.dpi_stats.dat >/dev/null 2>&1"
+      ],
+      "new_initializer_not_targeted_by_cleanup": true,
+      "new_initializer_path": "/etc/mnt/ikuai_firstboot.sh"
+    },
+    "official_rootfs_matches_expected_sha256": true
+  },
+  "first_use_guide_fix": {
+    "scope": "Minimal native first-use delayed cleanup node guard and stale-route protection on official 4.0.318 workspace bundle",
+    "official_rootfs_sha256": "21d90d658b49012f39c3d8171619340ce064393318b0f5479f002908663fdf2c",
+    "official_logic": "setTimeout(()=>{document.body.removeChild(document.getElementById(\"GUIDE_ANIMATION\")),i.replace(i.path,{state:{isFirstQuickStart:!1}})},600)",
+    "guarded_logic": "setTimeout(()=>{const e=window.location.hash.slice(1).split(/[?#]/,1)[0]||\"/\";document.getElementById(\"GUIDE_ANIMATION\")&&document.body.removeChild(document.getElementById(\"GUIDE_ANIMATION\")),(e.startsWith(\"/\")||e.startsWith(\".\")?e:\"/\"+e)===i.path&&i.replace(i.path,{state:{isFirstQuickStart:!1}})},600)",
+    "only_changed_overlay_files": [
+      "usr/ikuai/www/static/js/workspace-tHE-Mqug.js",
+      "usr/ikuai/www/static/js/workspace-tHE-Mqug.js.gz"
+    ],
+    "all_other_29_overlay_file_hashes_unchanged": true,
+    "official_bundle_restored_after_reversing_menu_insertion_and_guard": true,
+    "documented_workspace_edits": [
+      {
+        "before": "path:\"/ftpService\"}]",
+        "after": "path:\"/ftpService\"},{key:\"plugins\",label:\"插件管理\",iconName:\"applicationMarket\",path:\"/plugins\"}]",
+        "reason": "Plugin navigation or iframe route"
+      },
+      {
+        "before": "setTimeout(()=>{document.body.removeChild(document.getElementById(\"GUIDE_ANIMATION\")),i.replace(i.path,{state:{isFirstQuickStart:!1}})},600)",
+        "after": "setTimeout(()=>{const e=window.location.hash.slice(1).split(/[?#]/,1)[0]||\"/\";document.getElementById(\"GUIDE_ANIMATION\")&&document.body.removeChild(document.getElementById(\"GUIDE_ANIMATION\")),(e.startsWith(\"/\")||e.startsWith(\".\")?e:\"/\"+e)===i.path&&i.replace(i.path,{state:{isFirstQuickStart:!1}})},600)",
+        "reason": "Guard delayed guide node removal and avoid navigating to a stale captured route"
+      }
+    ],
+    "official_decompressed_js_sha256": "a0e0508807654533e82204109cd882181ca73fb7bc01a24db113934d91eafeb1",
+    "official_gzip_sha256": "da9eaa14d698ad6e3103a088797a1f5b8e16909108a6bacb03aea9dfb3a72896",
+    "previous_workspace_sha256": "8398bc267d00d860744dc0348a409134f9db6a38c23510a1cf17122a280a9673",
+    "final_workspace_sha256": "449e86fb84aa9fb59d0fad76606fbe482e739092dd0a579dce2f9e7f5b04a70a",
+    "final_workspace_gzip_sha256": "999253ad777a36fcae9278b943fd6e1b0d13aa9e8174d365bd2ffc6fa9df965c",
+    "native_guide_behavior_tests": {
+      "original_missing_node_reproduces_error": {
+        "removed": 0,
+        "replaced": 0,
+        "delay": 600,
+        "error": "TypeError: removeChild target is not a Node"
+      },
+      "original_existing_node": {
+        "removed": 1,
+        "replaced": 1,
+        "delay": 600,
+        "error": null
+      },
+      "original_changed_route_reproduces_stale_navigation": {
+        "removed": 1,
+        "replaced": 1,
+        "delay": 600,
+        "error": null
+      },
+      "fixed_missing_node_preserves_route_cleanup": {
+        "removed": 0,
+        "replaced": 1,
+        "delay": 600,
+        "error": null
+      },
+      "fixed_existing_node_preserves_behavior": {
+        "removed": 1,
+        "replaced": 1,
+        "delay": 600,
+        "error": null
+      },
+      "changed_route_missing_node_no_navigation": {
+        "removed": 0,
+        "replaced": 0,
+        "delay": 600,
+        "error": null
+      },
+      "changed_route_existing_node_no_navigation": {
+        "removed": 1,
+        "replaced": 0,
+        "delay": 600,
+        "error": null
+      },
+      "same_route_query_fragment_uses_pathname": {
+        "removed": 1,
+        "replaced": 1,
+        "delay": 600,
+        "error": null
+      },
+      "changed_route_query_fragment_no_navigation": {
+        "removed": 1,
+        "replaced": 0,
+        "delay": 600,
+        "error": null
+      },
+      "same_route_missing_slash_matches_official_hash_history": {
+        "removed": 1,
+        "replaced": 1,
+        "delay": 600,
+        "error": null
+      },
+      "passed": true
+    },
+    "firstboot_hook_path_unchanged": "/etc/mnt/ikuai_firstboot.sh",
+    "rc_sha256_unchanged": "8f03f62e794a6b7afd0f1ddd5e99037b2f2dc4c7b8a33732ecfd0f9bca413708",
+    "plugin_compatibility_checks": [
+      {
+        "name": "4.x success envelope",
+        "passed": true
+      },
+      {
+        "name": "4.x application failure envelope remains detectable by the caller",
+        "passed": true
+      },
+      {
+        "name": "legacy success envelope",
+        "passed": true
+      },
+      {
+        "name": "invalid JSON invokes error callback",
+        "passed": true
+      },
+      {
+        "name": "HTTP failure invokes error callback",
+        "passed": true
+      },
+      {
+        "name": "connection failure invokes error callback",
+        "passed": true
+      },
+      {
+        "name": "timeout invokes error callback",
+        "passed": true
+      }
+    ],
+    "syntax_and_gzip_check_count": 21,
+    "rootcause_stack_mapping": {
+      "browser_report": "work/browser-tests318/uefi10002-v3/browser.json",
+      "page_error": {
+        "at": "2026-12-06T03:55:20.420Z",
+        "phase": "login",
+        "error": "TypeError: Failed to execute 'removeChild' on 'Node': parameter 1 is not of type 'Node'.",
+        "stack": "TypeError: Failed to execute 'removeChild' on 'Node': parameter 1 is not of type 'Node'.\n    at https://127.0.0.1:34432/static/js/workspace-tHE-Mqug.js:3:384998"
+      },
+      "recorded_guide_events": [
+        {
+          "at": "2026-12-06T03:55:20.247Z",
+          "phase": "login",
+          "event": "dismiss_native_first_use_hint"
+        },
+        {
+          "at": "2026-12-06T03:55:20.266Z",
+          "phase": "login",
+          "event": "native_guide_settle_begin",
+          "milliseconds": 1000
+        },
+        {
+          "at": "2026-12-06T03:55:21.268Z",
+          "phase": "login",
+          "event": "native_guide_settle_end"
+        }
+      ],
+      "stack_character_offset": 385536,
+      "stack_nearby_source": "lassName=Zi,document.body.appendChild(t),setTimeout(()=>{Je(!0)},350),setTimeout(()=>{document.body.removeChild(document.getElementById(\"GUIDE_ANIMATION\")),i.replace(i.path,{state:{isFirstQuickStart:!1}})},600)}Ne().then(e=>{const t=Array.isArray(e.data)?e.data:[];T(Ae(t||[]));co",
+      "same_snippet_found_in_official": true,
+      "first_native_menu_event": {
+        "at": "2026-12-06T03:55:21.294Z",
+        "phase": "native-menu",
+        "event": "response",
+        "id": 43,
+        "status": 200,
+        "url": "https://127.0.0.1:34432/Action/call"
+      }
+    },
+    "browser_harness": "All pageerrors from initial login included; frame navigation events recorded. Final fresh validation uses no artificial delay (guide_settle_ms=0).",
+    "guard_only_to_final_bundle_diff_is_only_current_hash_path_check": true,
+    "final_to_guard_only_bundle_restored_by_reversing_only_route_check": true,
+    "previous_guard_only_workspace_sha256": "1d65283139217c319bddd1b3cba1768fc162d2089ea9ba35244c52aa21158240",
+    "hash_router_actual_path_matching": {
+      "official_vendor_gzip_sha256": "7a8f45507dd573610059cbd634dcb97fc037e53818352d001fddf98ea763cc7a",
+      "parse_path_excerpt": "function An(e){let t={};if(e){let n=e.indexOf(\"#\");n>=0&&(t.hash=e.substring(n),e=e.substring(0,n));let r=e.indexOf(\"?\");r>=0&&(t.search=e.substring(r),e=e.substring(0,r)),e&&(t.pathname=e)}return t}function Dn(e,t,n=!1){let r=\"http://localhost\";e&&(r=\"null\"!==e.location.origin?e.location.origin:e.location.href),Mn(r,\"No window.location.(origin|href) available to create URL\");let o=\"string\"==typeof t?t:zn(t);return o=o.replace(/ $/,\"%20\"),!n&&En.test(o)&&(o=r+o),new URL(o,r)}var Ln=class{constructor(e){if(Cn(this,On,new Map),e)for(let[t,n]of e)this.set(t,n)}get(e){if(xn(this,On).has(e))return xn(this,On).get(e);if(void 0!==e.defaultValue)retu",
+      "hash_history_excerpt": " v}(function(e,t){let{pathname:n=\"/\",search:r=\"\",hash:o=\"\"}=An(e.location.hash.substring(1));return n.startsWith(\"/\")||n.startsWith(\".\")||(n=\"/\"+n),Tn(\"\",{pathname:n,search:r,hash:o},t.state&&t.state.usr||null,t.state&&t.state.key||\"default\")},function(e,t){let n=e.document.querySelector(\"base\"),r=\"\";if(n&&n.getAttribute(\"href\")){let t=e."
+    },
+    "guard_only_runtime_failure": {
+      "browser_report": "work/browser-tests318/uefi10001-v4/browser.json",
+      "sha256": "a55204e0d3f06762e7ff13e379dbcb10468525887e8e1717ac9e2d1fb2ac2c1b",
+      "actual_final_url": "https://127.0.0.1:34431/login#/systemOverview",
+      "plugin_document_requested_before_return": true,
+      "page_errors": [],
+      "result": "Guide null guard suppressed exception, but original delayed replace navigated back to captured old route and plugin iframe check timed out."
+    },
+    "state_cleanup_behavior": "At the original current pathname, preserve original replace/state cleanup. If current HashRouter pathname changed, do not navigate or modify the new route state. Query/secondary fragment and missing leading slash handled like official hash history.",
+    "static_report_sha256": "37ca7975986962e6dfcfd7e884dce65009e4016a8c78fb6a49b504c081d6ef7f",
+    "runtime_scope_at_static_check": "Four same/different route by existing/missing node combinations plus query/fragment/prefix cases passed. Original missing-node error and stale-route navigation reproduced in callback tests. New rebuilt firmware/images still require fresh runtime validation; no previous-hash result reused.",
+    "final_runtime_verification": {
+      "10001": {
+        "firmware_sha256": "a6ce3517d335e3dc3c78fc14f35fecda5685ba7892b8ece9a86d5ce7bea22d88",
+        "image_sha256": "6d933fdff57eb8cd420209bead56d5d2008de30b916e0f257a588b1b6ebd2c84",
+        "native_upgrade_passed": true,
+        "UEFI_boot_passed": true,
+        "browser_passed": true,
+        "page_error_count": 0,
+        "browser_evidence_sha256": "8a6ebee2d6ffc68d266018662a76aba110333fa904c8244544c5d5c21b581614"
+      },
+      "10002": {
+        "firmware_sha256": "9925efc0b09f81cbf76822edaa4ab588634495197e50d87773572690845ea719",
+        "image_sha256": "62454e0f8acef3bee4d569fe74e6c35e3b8636bf4c8cb5eaf05662e68f799ef3",
+        "native_upgrade_passed": true,
+        "UEFI_boot_passed": true,
+        "browser_passed": true,
+        "page_error_count": 0,
+        "browser_evidence_sha256": "ca030bfe2f7fd5e5781dd19ed710f9d64e9bb55084599e2e82491015c4bbfc3c"
+      }
+    }
+  },
+  "guide_fix_packaging_check": {
+    "variants": {
+      "10001": {
+        "rootfs_sha256": "845a7a28e287ebdf6fb3a9cdaf7d89125e85963b115e1d0755b8603fc8542471",
+        "catalog_entries": 3421,
+        "changed_files": {
+          "usr/ikuai/www/static/js/workspace-tHE-Mqug.js.gz": {
+            "before_sha256": "931629e64697c21a50098e2a81800bfd344182a5e48cc1ffe3425d171732b4c9",
+            "after_sha256": "999253ad777a36fcae9278b943fd6e1b0d13aa9e8174d365bd2ffc6fa9df965c"
+          },
+          "usr/ikuai/www/static/js/workspace-tHE-Mqug.js": {
+            "before_sha256": "1d65283139217c319bddd1b3cba1768fc162d2089ea9ba35244c52aa21158240",
+            "after_sha256": "449e86fb84aa9fb59d0fad76606fbe482e739092dd0a579dce2f9e7f5b04a70a"
+          }
+        },
+        "all_other_files_permissions_links_and_ownership_identical": true,
+        "firstboot_auth_core_and_plugin_assets_preserved": true
+      },
+      "10002": {
+        "rootfs_sha256": "4b77072ec158e1569b76f778e8cbe3826223377d97c31b6ec98988c578c7ddc4",
+        "catalog_entries": 3421,
+        "changed_files": {
+          "usr/ikuai/www/static/js/workspace-tHE-Mqug.js.gz": {
+            "before_sha256": "931629e64697c21a50098e2a81800bfd344182a5e48cc1ffe3425d171732b4c9",
+            "after_sha256": "999253ad777a36fcae9278b943fd6e1b0d13aa9e8174d365bd2ffc6fa9df965c"
+          },
+          "usr/ikuai/www/static/js/workspace-tHE-Mqug.js": {
+            "before_sha256": "1d65283139217c319bddd1b3cba1768fc162d2089ea9ba35244c52aa21158240",
+            "after_sha256": "449e86fb84aa9fb59d0fad76606fbe482e739092dd0a579dce2f9e7f5b04a70a"
+          }
+        },
+        "all_other_files_permissions_links_and_ownership_identical": true,
+        "firstboot_auth_core_and_plugin_assets_preserved": true
+      }
+    },
+    "source_json_kernel_and_local_signing_key_unchanged": true
+  },
+  "firstboot_compatibility_fix": {
+    "changed_overlay_files": [
+      "usr/ikuai/script/rc"
+    ],
+    "exact_change": "Only the initializer path in one guarded hook line changed. Original 318 cleanup of deve.sh remains unchanged.",
+    "diff": [
+      "--- \n",
+      "+++ \n",
+      "@@ -418,3 +418,3 @@\n",
+      " \t[ -x /etc/oemrc ] && /etc/oemrc boot_begin >/dev/null 2>&1",
+      "-\t[ \"$DEVELOPER\" ] && [ -x /etc/mnt/deve.sh ] && /etc/mnt/deve.sh boot_begin >/tmp/iktmp/cloud-firstboot.log 2>&1",
+      "+\t[ \"$DEVELOPER\" ] && [ -x /etc/mnt/ikuai_firstboot.sh ] && /etc/mnt/ikuai_firstboot.sh boot_begin >/tmp/iktmp/cloud-firstboot.log 2>&1",
+      " "
+    ],
+    "all_other_overlay_file_hashes_identical": true,
+    "checks_passed": true
+  },
+  "firstboot_schema_and_reset_checks": {
+    "version": "4.0.318",
+    "official_build": "202611301429",
+    "source_rootfs_sha256": "21d90d658b49012f39c3d8171619340ce064393318b0f5479f002908663fdf2c",
+    "schema_sha256": "9a25c5ba352b4f60f24b8589122b3f9a0ab9e657b4bdb66b69125d9574641a68",
+    "official_rc_sha256": "a08fc103b09178fd8f02cdf6059e639da10761a1a43418f7f22714cfe0b7c245",
+    "overlay_rc_sha256": "8f03f62e794a6b7afd0f1ddd5e99037b2f2dc4c7b8a33732ecfd0f9bca413708",
+    "official_restore_factory_default_deleted_paths": [
+      "/etc/mnt/deve.sh",
+      "/etc/mnt/data/dpi_watchdog",
+      "/etc/mnt/data/.dpi_stats.dat"
+    ],
+    "legacy_deve_removed_by_official_cleanup": true,
+    "independent_firstboot_path_survives_cleanup": true,
+    "overlay_calls_firstboot_after_oemrc_before_network": true,
+    "official_schema_required_columns": {
+      "wan_config": [
+        "id",
+        "name",
+        "bandif",
+        "bandeth",
+        "modified_time",
+        "internet",
+        "default_route"
+      ],
+      "lan_config": [
+        "id",
+        "bandif",
+        "bandeth"
+      ],
+      "remote_control": [
+        "id",
+        "open_wanweb"
+      ]
+    },
+    "boot_begin_before_network_services": {
+      "remote_control": true,
+      "lan": true,
+      "wan": true
+    },
+    "first_boot_dhcp_wan_binding": true,
+    "wan_web_enabled": true,
+    "lan_unbound": true,
+    "subsequent_user_change_preserved": true,
+    "passed": true,
+    "scope": "Static original-firmware compatibility and SQLite fixture; VM boot is a separate check"
+  },
+  "image_builder_rejection_checks": {
+    "scope": "Guard tests only using an existing 317 BIN; no 318 image is generated",
+    "fixture_sha256": "803072bf084a33bd5dceda07e7395f586a7ca6246ba5debe3a30e957cad78a08",
+    "checks": {
+      "reject_wrong_hash": true,
+      "reject_317_as_318": true,
+      "reject_wrong_id": true,
+      "reject_wrong_build": true
+    },
+    "passed": true
+  },
+  "offline_installer_rejection_checks": {
+    "passed": true,
+    "checks": {
+      "help_without_disk_access": true,
+      "dry_run_validates_only_fixture": true,
+      "unknown_argument_rejected": true,
+      "missing_disk_argument_rejected": true,
+      "wrong_compressed_hash_rejected": true,
+      "missing_image_rejected": true,
+      "malformed_gzip_rejected_after_matching_hash": true
+    },
+    "installer_template_sha256": "7294128e20fa268f523b38aca0add02c558f62c14824d0e8a7b8c9e08bab16e5",
+    "scope": "Synthetic bytes only; no firmware acceptance, block-device access, writes, networking or upstream online install performed",
+    "linux_block_device_safety_checks_executed": false,
+    "actual_final_image_package_check_pending": true
+  },
+  "limitations": {
+    "physical_hardware_install_tested": false,
+    "upstream_direct_online_reinstall_end_to_end_tested": false,
+    "external_plugin_source_download_tested": false,
+    "long_term_routing_stability_tested": false
+  },
+  "variants": {
+    "10001": {
+      "bin": {
+        "source_firmware_sha256": "c4fa523476785c4112dda48e36805c16d3460ec71673676a3a4975ef65176d78",
+        "firmwareid": "10001",
+        "version": "4.0.318",
+        "original_build": "202611301429",
+        "filename": "iKuai8_x64_4.0.318_ID10001_Plugins_LocalAuth_Build202611301429.bin",
+        "sha256": "a6ce3517d335e3dc3c78fc14f35fecda5685ba7892b8ece9a86d5ce7bea22d88",
+        "bytes": 46748201,
+        "header": {
+          "filename": "iKuai8_x64_4.0.318_ID10001_Plugins_LocalAuth_Build202611301429.bin",
+          "firmwareid": "10001",
+          "version": "4.0.318",
+          "sysbit": "x64",
+          "timestamp": "1796020149",
+          "ext": "0",
+          "length": "46747983",
+          "md5": "eb04e110ebd96a330016277252060188",
+          "sha256": "412773377260d9fc0fa72ab542488461"
+        },
+        "crypto": {
+          "verified_to_unpack": true,
+          "rsa_checks": [
+            "66ad4375fcf80d52849796299b4ae117c785d201b8d435c013ae91ce860cabe1",
+            "3d10cf5dced4b4ead53463c5fbb00207eac3f1fc4bc79bfd0c0715070b6f104a"
+          ],
+          "cipher_calls": [
+            {
+              "mask1": "0000000000000000000000000000000000000000000000000000000000000000",
+              "mask2": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 34741300
+            },
+            {
+              "mask1": "60efbfc664fb400b388e7473393d6231b95c5c410b43b578096c14d5e2a3a09c",
+              "mask2": "60efbfc664fb400b388e7473393d6231b95c5c410b43b578096c14d5e2a3a09c",
+              "size": 34741300
+            }
+          ],
+          "rootfs_sha256": "845a7a28e287ebdf6fb3a9cdaf7d89125e85963b115e1d0755b8603fc8542471",
+          "plaintext_sha256": "c1a46d222d0cfe0bf11332e9587199032464eee39c18d1c6ed6611ab012074c0",
+          "payload_sha256": "0ddeb5ea994e2993583a0a09491fb1f4756b2247772d362aa25c2383e868b893",
+          "compressed_length": 34608712,
+          "allocated_plaintext_length": 34741300,
+          "rootfs_checksum": "f6d426fe",
+          "legacy_runtime_tag": "5deb5a6291f4a0ee107e3a74e9616245",
+          "xz_roundtrip": true,
+          "boot_tested": true
+        },
+        "filesystem_checks": true,
+        "container_reread": true,
+        "boot_tested": true,
+        "local_authorization": true,
+        "native_upgrade_passed": true,
+        "native_upgrade_from": "4.0.317",
+        "native_upgrade_evidence_sha256": "1ffcc72f46e0c068d057e683b8fa3a40a005dac30770a00848e04b6234070e3a"
+      },
+      "rootfs_changes": {
+        "etc/release": {
+          "sha256": "da763c5a57bcacf3d0aca9e868b8bdc8cf7e5c3c25ccc8b5cd59fe2f7064d9c5",
+          "size": 405,
+          "mode": "0o100664",
+          "original_sha256": "318130ae9372363b31aa8deefebd45b208233100f2595971fc98a44778cbdd6c"
+        },
+        "lib/modules/5.10.194/ik_core.ko": {
+          "sha256": "d90eb304c7d19577014f0c7a80a4cfbf19133398e6dd8f5e2f4bdb3dc734f2a9",
+          "size": 1210464,
+          "mode": "0o100644",
+          "original_sha256": "c5d71721c2e5316619778d03159a88864fd391d794f562c5850bc2810d22a9cd"
+        },
+        "sbin/sysinit": {
+          "sha256": "543ee47169c410c5f9155bf4279318d372eb177147b2bb38c100f5b998241ee6",
+          "size": 62706,
+          "mode": "0o100775",
+          "original_sha256": "fc29d739a382f4cab7a16a0d91d35a5472f4f43b0e74a17cb007919b539303a7"
+        },
+        "usr/bin/chrootmgt": {
+          "sha256": "424bd64874c3d6aa67e4f3a11d0f137a0adb90cb37096ba7836c2763f5b93c62",
+          "size": 5252,
+          "mode": "0o100755",
+          "original_sha256": null
+        },
+        "usr/ikuai/script/auth_code.sh": {
+          "sha256": "f551dee5be171ff4a4e7883796c704786ac43408c6f457aa23320660c935db6f",
+          "size": 865,
+          "mode": "0o100775",
+          "original_sha256": "955a655fac106da3f63164364a1ca1c25f7778a0cdb923fbdf82e502df4586f8"
+        },
+        "usr/ikuai/script/cloud_remote_guard.sh": {
+          "sha256": "398a738c14e154ce03afbb5ba596e8b182263b199cbff17f7d89a04566c1b670",
+          "size": 14737,
+          "mode": "0o100755",
+          "original_sha256": null
+        },
+        "usr/ikuai/script/ikmessages.sh": {
+          "sha256": "cf4adcd29ef95b13ded2fefba0f281d501346991d496e93f27455d3c6381099a",
+          "size": 2805,
+          "mode": "0o100775",
+          "original_sha256": "842e8dba15b8282e5aef0fe762acbebe14711a299365b2a3c706a78e5e342c7e"
+        },
+        "usr/ikuai/script/init_plugins.sh": {
+          "sha256": "f3d8a9cd3dc0b9c6120987a1f636a4e4c86d8e8495b07fc594a24a312b232056",
+          "size": 2558,
+          "mode": "0o100755",
+          "original_sha256": null
+        },
+        "usr/ikuai/script/plugin_ctpanel.sh": {
+          "sha256": "0de5cd4c92dd2672ad3858240ea094044cb325d497735ad7a8e187cb76919f34",
+          "size": 7627,
+          "mode": "0o100755",
+          "original_sha256": null
+        },
+        "usr/ikuai/script/plugin_pgstore.sh": {
+          "sha256": "9e0efbd33ef3b70b44d9d238e52554188e8c8a969809ec46fbd236935efc3cfa",
+          "size": 11450,
+          "mode": "0o100755",
+          "original_sha256": null
+        },
+        "usr/ikuai/script/plugins.sh": {
+          "sha256": "de221167f84b395d1eb110e8e6cb9dada6c131fce6d20ba30ef578b128c3617f",
+          "size": 530,
+          "mode": "0o100755",
+          "original_sha256": null
+        },
+        "usr/ikuai/script/rc": {
+          "sha256": "8f03f62e794a6b7afd0f1ddd5e99037b2f2dc4c7b8a33732ecfd0f9bca413708",
+          "size": 37390,
+          "mode": "0o100775",
+          "original_sha256": "a08fc103b09178fd8f02cdf6059e639da10761a1a43418f7f22714cfe0b7c245"
+        },
+        "usr/ikuai/script/register.sh": {
+          "sha256": "7cd32316d3325473ee8781b3f4a1eef4797124b2a48768ef3e72192bff1ae5ed",
+          "size": 22170,
+          "mode": "0o100775",
+          "original_sha256": "ffdc24529e034fdbf8f1b1307179447bfb65c90ed9b8f10208d2e742384e3d37"
+        },
+        "usr/ikuai/script/utils/monitor_process.sh": {
+          "sha256": "1d861d74f75736e807b6cab91b731bb712acae95f7469ca1cd113924c60bbf27",
+          "size": 13361,
+          "mode": "0o100775",
+          "original_sha256": "f20e58e3107a714e24588cd5a93d0e62f6b510aec38153f300ec41367eb64993"
+        },
+        "usr/ikuai/www/json/menu.json": {
+          "sha256": "2a5420f8c916a99ea619b365233c79c920deded35a7ece48fe63d53694990b1b",
+          "size": 35754,
+          "mode": "0o100664",
+          "original_sha256": "65648eca8c5ec3a4b129aedef87fdee459253c58d1ed59ef4490c7caa71a793e"
+        },
+        "usr/ikuai/www/plugins/01.ctpanel/index.html": {
+          "sha256": "26861ec9693f55c9c118763d081b17daf032b4a93effeb0cb3421a4eecce1548",
+          "size": 19494,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/plugins/01.ctpanel/logo.png": {
+          "sha256": "b84bd0f822d5e14ac78a6bb879063a4384f3f5034baa709e35f0f9098c7d8134",
+          "size": 16230,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/plugins/01.ctpanel/metadata.json": {
+          "sha256": "afa2074aa989330d18766f8a837c8ff06d801e9116281eb1b0e286323d8634cb",
+          "size": 354,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/plugins/02.pgstore/index.html": {
+          "sha256": "131d3f8388e95788b761d03e81fb5ccbc21811e9ed23f8603e00e55489917a73",
+          "size": 23985,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/plugins/02.pgstore/logo.png": {
+          "sha256": "336411db604e2428b7ab5c3b75eae22e2a3d9785b5e17e18a15d26aa8e977c9e",
+          "size": 18965,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/plugins/02.pgstore/metadata.json": {
+          "sha256": "cba6336fda4d8b6fb3938f11013c708be1b85384073340211e129fed5c8c24e1",
+          "size": 327,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/plugins/index.html": {
+          "sha256": "ce57a173c1921f7c8bc18c7d8e3dbc42594d5738e30215cbb0ec606ef7093a17",
+          "size": 3258,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/css/element.css.gz": {
+          "sha256": "6130130e7f07bafed76abfe13b5f3ea0836009cd265a88212b04dcaee8ff5ee5",
+          "size": 36362,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/css/fonts/element-icons.ttf": {
+          "sha256": "a30f5b3ba6a48822eae041e0ca5412a289125e4ba661d047dae565ac43b4a6b2",
+          "size": 55956,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/css/plugin.css.gz": {
+          "sha256": "19240d909485a5362737201d73e6dbed9848cc572f26375b6f91149cf72caabf",
+          "size": 98855,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/js/element.js.gz": {
+          "sha256": "ed9d71e764ab72cd9d2cd2b7dbd7420ab5e431dfb8147fbbc9d51434939b6c34",
+          "size": 175261,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/js/index-DlW6M3iE.js": {
+          "sha256": "1335f352ec12fc73fc61129fe01af34d400d3df777963bf57dba116366f5e20a",
+          "size": 984589,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/js/index-DlW6M3iE.js.gz": {
+          "sha256": "5084b5da85a15792e26559fa600308d9b1712246ebbdbb26b7bfa5892ed52f07",
+          "size": 219877,
+          "mode": "0o100664",
+          "original_sha256": "0d8878198cb09ef07ec8527e1ee058ce812f89373b719593055e69fe0716c279"
+        },
+        "usr/ikuai/www/static/js/plugin.js": {
+          "sha256": "2dae47aa668a992f5cbfd766923a8d4119490c831fe2a76a27a818d962d18d4c",
+          "size": 2611,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/js/plugin.js.gz": {
+          "sha256": "49e39711c50cc89f3c89a8ce2325def6b042af60e8eb7b1334c938f2c2b65e3e",
+          "size": 1057,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/js/vue.js": {
+          "sha256": "7615ee91ecd6f0b8741e5fe11a690905bacd8b28de191577d0193f1776bb40f5",
+          "size": 93583,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/js/vue.js.gz": {
+          "sha256": "bb36e5258b829b325ef0a742ea46f07f89eb3d3ae9c566c6cb99576dc0035fae",
+          "size": 33961,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/js/workspace-tHE-Mqug.js": {
+          "sha256": "449e86fb84aa9fb59d0fad76606fbe482e739092dd0a579dce2f9e7f5b04a70a",
+          "size": 422884,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/js/workspace-tHE-Mqug.js.gz": {
+          "sha256": "999253ad777a36fcae9278b943fd6e1b0d13aa9e8174d365bd2ffc6fa9df965c",
+          "size": 122641,
+          "mode": "0o100664",
+          "original_sha256": "da9eaa14d698ad6e3103a088797a1f5b8e16909108a6bacb03aea9dfb3a72896"
+        },
+        "usr/openresty/lua/lib/webman.lua": {
+          "sha256": "857ae47c11af1a14200e8aaccceba1632ba9b9f4797e6cdad15369b7819a114e",
+          "size": 49599,
+          "mode": "0o100775",
+          "original_sha256": "4dd6a20829f1a20ca105610790b6bb5868c1b5d4741bbd19d671404099b751b6"
+        }
+      },
+      "image": {
+        "firmware_filename": "iKuai8_x64_4.0.318_ID10001_Plugins_LocalAuth_Build202611301429.bin",
+        "firmware_sha256": "a6ce3517d335e3dc3c78fc14f35fecda5685ba7892b8ece9a86d5ce7bea22d88",
+        "image_filename": "iKuai8_x64_4.0.318_ID10001_Plugins_LocalAuth_Build202611301429_EFI_eth0-WAN-Web.img.gz",
+        "firmwareid": "10001",
+        "version": "4.0.318",
+        "official_build": "202611301429",
+        "firmware_header": {
+          "filename": "iKuai8_x64_4.0.318_ID10001_Plugins_LocalAuth_Build202611301429.bin",
+          "firmwareid": "10001",
+          "version": "4.0.318",
+          "sysbit": "x64",
+          "timestamp": "1796020149",
+          "ext": "0",
+          "length": "46747983",
+          "md5": "eb04e110ebd96a330016277252060188",
+          "sha256": "412773377260d9fc0fa72ab542488461"
+        },
+        "expected_candidate_sha256_verified": true,
+        "template_sha256": "e9b78f8d873c0440b9ab251fe48c4af5abb5d3c669579ab7aeb32dc945fe65fc",
+        "raw_sha256": "6d933fdff57eb8cd420209bead56d5d2008de30b916e0f257a588b1b6ebd2c84",
+        "gzip_sha256": "9cf53013d20258be64e9271a7bff48b68e92a1e43313cf2a0d9d295c42e2e6b7",
+        "raw_bytes": 268435456,
+        "kernel_sha256": "2cef4334af77b8c17f1089f7145528d76c8e3569a979b5edd0d8afbb26f9c7ea",
+        "encrypted_rootfs_sha256": "0ddeb5ea994e2993583a0a09491fb1f4756b2247772d362aa25c2383e868b893",
+        "hook_sha256": "3bd0bc95bf40e1fa5ab1aa2b566d44356ad695abdb4f24fae9507f059dfb39f5",
+        "firstboot_path": "/etc/mnt/ikuai_firstboot.sh",
+        "partitions": {
+          "1": [
+            2048,
+            102400,
+            131
+          ],
+          "2": [
+            104448,
+            10240,
+            131
+          ],
+          "3": [
+            114688,
+            102400,
+            131
+          ],
+          "5": [
+            219136,
+            286720,
+            131
+          ],
+          "6": [
+            514048,
+            10240,
+            239
+          ]
+        },
+        "boot_mode": "x86_64 UEFI fallback + legacy BIOS; serial console default",
+        "defaults": "eth0 -> wan1, DHCP, WAN Web enabled; initialize once",
+        "filesystem_checks_passed": true,
+        "final_gzip_roundtrip": true,
+        "final_partition_map_checked": true,
+        "final_boot_payloads_match_bin": true,
+        "config_and_log_filesystems_created_fresh": true,
+        "device_identity_partition_zeroed": true,
+        "boot_tested": true,
+        "firstboot_initializer_compatibility": {
+          "passed": true,
+          "evidence_sha256": "3677fc2f64c16847dc8257abbb3a36dad7df2243bafb09239b77b726b728ef2c",
+          "official_rootfs_sha256": "21d90d658b49012f39c3d8171619340ce064393318b0f5479f002908663fdf2c",
+          "official_cleanup_preserved": true,
+          "independent_script_survives_official_cleanup_fixture": true,
+          "schema_compatible": true,
+          "subsequent_user_change_preserved_in_fixture": true,
+          "scope": "Official cleanup paths and SQLite fixture; actual final-image UEFI boot recorded separately"
+        },
+        "initial_firstboot_failure_and_repair": {
+          "initial_candidate_not_delivered": true,
+          "observed_on_ID10001_UEFI": true,
+          "cause": "Official 318 restore_factory_default deletes /etc/mnt/deve.sh before boot_begin",
+          "change": "Move initializer and rc hook to /etc/mnt/ikuai_firstboot.sh; preserve official cleanup",
+          "prior_failure_evidence_retained": true
+        },
+        "native_first_use_guide_fix": {
+          "cause": "Official 600 ms guide cleanup removes a missing node and may navigate back to a captured stale route",
+          "minimal_change": "Guard missing guide nodes; replace state only while the current HashRouter pathname still equals the captured route; do not navigate or modify a new route state",
+          "original_600ms_timer_preserved": true,
+          "official_workspace_sha256": "a0e0508807654533e82204109cd882181ca73fb7bc01a24db113934d91eafeb1",
+          "final_workspace_sha256": "449e86fb84aa9fb59d0fad76606fbe482e739092dd0a579dce2f9e7f5b04a70a",
+          "final_workspace_gzip_sha256": "999253ad777a36fcae9278b943fd6e1b0d13aa9e8174d365bd2ffc6fa9df965c",
+          "node_and_route_callback_fixtures_passed": true,
+          "callback_tests": {
+            "original_missing_node_reproduces_error": {
+              "removed": 0,
+              "replaced": 0,
+              "delay": 600,
+              "error": "TypeError: removeChild target is not a Node"
+            },
+            "original_existing_node": {
+              "removed": 1,
+              "replaced": 1,
+              "delay": 600,
+              "error": null
+            },
+            "original_changed_route_reproduces_stale_navigation": {
+              "removed": 1,
+              "replaced": 1,
+              "delay": 600,
+              "error": null
+            },
+            "fixed_missing_node_preserves_route_cleanup": {
+              "removed": 0,
+              "replaced": 1,
+              "delay": 600,
+              "error": null
+            },
+            "fixed_existing_node_preserves_behavior": {
+              "removed": 1,
+              "replaced": 1,
+              "delay": 600,
+              "error": null
+            },
+            "changed_route_missing_node_no_navigation": {
+              "removed": 0,
+              "replaced": 0,
+              "delay": 600,
+              "error": null
+            },
+            "changed_route_existing_node_no_navigation": {
+              "removed": 1,
+              "replaced": 0,
+              "delay": 600,
+              "error": null
+            },
+            "same_route_query_fragment_uses_pathname": {
+              "removed": 1,
+              "replaced": 1,
+              "delay": 600,
+              "error": null
+            },
+            "changed_route_query_fragment_no_navigation": {
+              "removed": 1,
+              "replaced": 0,
+              "delay": 600,
+              "error": null
+            },
+            "same_route_missing_slash_matches_official_hash_history": {
+              "removed": 1,
+              "replaced": 1,
+              "delay": 600,
+              "error": null
+            },
+            "passed": true
+          },
+          "fix_evidence_sha256": "37ca7975986962e6dfcfd7e884dce65009e4016a8c78fb6a49b504c081d6ef7f",
+          "rebuild_evidence_sha256": "7b59b7ee0e6fdf648dd60a55b2a74e4313b6cbdb8503fd61fd1136b19a74297b",
+          "rootfs_catalog_evidence_sha256": "075667b77f6ae9756f6962a733a9fe35357e4672b66800e1c561f44f2b8eff18",
+          "rootfs_sha256": "845a7a28e287ebdf6fb3a9cdaf7d89125e85963b115e1d0755b8603fc8542471",
+          "catalog_entries_compared": 3421,
+          "only_changed_files": [
+            "usr/ikuai/www/static/js/workspace-tHE-Mqug.js.gz",
+            "usr/ikuai/www/static/js/workspace-tHE-Mqug.js"
+          ],
+          "all_other_files_permissions_links_and_ownership_identical": true,
+          "superseded_firmware_sha256": "25279f6894155394abdf1e56c60ae1b56caeb1195db3d49b41f3c072c21d8de9",
+          "new_hash_runtime_evidence_required": true,
+          "historical_pre_fix_fresh_validation": {
+            "observed_on_ID": "10002",
+            "firmware_sha256": "31b47ca06e43046b809220549caaf3b292f3842a328c8648e112a7823d855290",
+            "raw_image_sha256": "487d8f1b3113c49daeaad0afb8841a0c39acbc848c8837a884a534cb245d6077",
+            "observed_error": "TypeError: Failed to execute 'removeChild' on 'Node': parameter 1 is not of type 'Node'.",
+            "phase": "login",
+            "strict_acceptance_passed": false,
+            "corrected_nonpass": true,
+            "original_harness_status_is_not_accepted": true,
+            "original_harness_ignored_login_phase_error": true,
+            "audited_evidence_sha256": "4106821db89b209dbc6263fa10bb1cb106254cdd7f4d18f96a4a55371a78ef2f",
+            "original_run_evidence_sha256": "23eb767b2106cb10c2d6ff044aa44216a7da41224c611603c31676067158a009",
+            "not_reused_as_new_hash_validation": true,
+            "acceptance": "CORRECTED_NONPASS"
+          },
+          "historical_null_guard_only_validation": {
+            "acceptance": "NONPASS",
+            "observed_on_ID": "10001",
+            "firmware_sha256": "25279f6894155394abdf1e56c60ae1b56caeb1195db3d49b41f3c072c21d8de9",
+            "raw_image_sha256": "98bc917832b39b3f0aa9cee5fae94b19caffc6d8c7f19adcc2b36da5842f0763",
+            "browser_evidence_sha256": "a55204e0d3f06762e7ff13e379dbcb10468525887e8e1717ac9e2d1fb2ac2c1b",
+            "page_error_count": 0,
+            "plugin_document_requested_then_returned_to_system_overview": true,
+            "reason": "Original delayed route-state replace navigated back after the user opened the plugin page",
+            "not_reused_as_new_hash_validation": true
+          },
+          "new_hash_runtime_validation_passed": true,
+          "final_fresh_browser_evidence_sha256": "8a6ebee2d6ffc68d266018662a76aba110333fa904c8244544c5d5c21b581614",
+          "final_API_evidence_sha256": "f33ea5fd1c67b5984818af0b518de72a1889e9c3c141b290d0363b2508dd50a0",
+          "final_native_upgrade_evidence_sha256": "1ffcc72f46e0c068d057e683b8fa3a40a005dac30770a00848e04b6234070e3a",
+          "fresh_default_login_actual_hint_dismissal_zero_delay_zero_pageerrors": true,
+          "plugin_route_remains_after_delayed_callback": true
+        },
+        "UEFI_VM_validation": {
+          "passed": true,
+          "memory_mib": 4096,
+          "api_evidence_sha256": "f33ea5fd1c67b5984818af0b518de72a1889e9c3c141b290d0363b2508dd50a0",
+          "checks": {
+            "exact_version_and_build": true,
+            "local_auth_status_1": true,
+            "plugin_APIs_available": true,
+            "cloud_remote_disabled": true,
+            "eth0_DHCP_WAN": true,
+            "WAN_Web_enabled": true,
+            "source_image_unchanged": true
+          },
+          "startup_failed_attempts": [
+            {
+              "phase": "boot_login",
+              "error": "<urlopen error _ssl.c:1112: The handshake operation timed out>"
+            },
+            {
+              "phase": "boot_login",
+              "error": "<urlopen error _ssl.c:1112: The handshake operation timed out>"
+            }
+          ],
+          "browser_interaction_tested": true,
+          "physical_hardware_tested": false,
+          "vm_stopped_after_browser_check": true,
+          "source_image_unchanged_after_browser_check": true,
+          "cleanup_evidence_sha256": "e5dea3f5da2ee507b4440f85bc03ece4127d60f854db8c3baeade19ceeb498df"
+        },
+        "native_upgrade_validation": {
+          "passed": true,
+          "from_version": "4.0.317",
+          "to_version": "4.0.318",
+          "memory_mib": 4096,
+          "evidence_sha256": "1ffcc72f46e0c068d057e683b8fa3a40a005dac30770a00848e04b6234070e3a",
+          "checks": {
+            "final_sha_verified_by_native_parser": true,
+            "upload_parse_write_reboot": true,
+            "local_auth_status_1": true,
+            "plugin_APIs_available": true,
+            "LAN_persistent_configuration_preserved": true,
+            "WAN_persistent_configuration_preserved": true
+          },
+          "DHCP_persistent_configuration_preserved": true,
+          "plugin_source_fixture_preserved": true,
+          "source_hash_unchanged": true
+        },
+        "browser_validation": {
+          "passed": true,
+          "status": "PASS",
+          "evidence_sha256": "8a6ebee2d6ffc68d266018662a76aba110333fa904c8244544c5d5c21b581614",
+          "snapshot_name": "uefi10001-v5",
+          "default_admin_first_login": true,
+          "password_changed_snapshot": true,
+          "native_guide_dismiss_events": [
+            {
+              "at": "2026-12-06T04:18:13.787Z",
+              "phase": "login",
+              "event": "dismiss_native_first_use_hint",
+              "click_completed_at": "2026-12-06T04:18:13.813Z"
+            }
+          ],
+          "guide_settle_ms": 0,
+          "all_pageerrors_from_initial_login_included": true,
+          "memory_mib": 4096,
+          "actual_firmware_assets": true,
+          "response_content_unmodified": true,
+          "stages": {
+            "real_login": {
+              "passed": true
+            },
+            "native_menu_portal_and_title": {
+              "passed": true,
+              "stylesheets_loaded": true,
+              "expected_plugin_versions": true
+            },
+            "control_panel": {
+              "passed": true
+            },
+            "market_installed_list": {
+              "passed": true
+            },
+            "refresh": {
+              "passed": true,
+              "first_attempt_passed": true
+            }
+          },
+          "first_login_password_changed_only_in_snapshot": true,
+          "first_boot_wizard_skipped": true,
+          "prior_runs_on_same_snapshot": [],
+          "refresh_attempts": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "network_event_start": 242,
+              "network_event_end": 332
+            }
+          ],
+          "local_request_failure_count": 2,
+          "page_error_count": 0,
+          "total_recorded_page_error_count": 0,
+          "page_errors": [],
+          "serial_oom_scan_before_ui": {
+            "available": true,
+            "matched_lines": []
+          },
+          "serial_oom_scan_after_ui": {
+            "available": true,
+            "matched_lines": []
+          },
+          "no_stale_route_return_after_plugin_navigation": true,
+          "first_actual_refresh_passed": true,
+          "guide_callback_window_elapsed_before_refresh": true,
+          "main_frame_navigation": [
+            {
+              "at": "2026-12-06T04:18:01.413Z",
+              "phase": "login",
+              "event": "frame_navigated",
+              "main_frame": true,
+              "url": "https://127.0.0.1:34431/login#/login"
+            },
+            {
+              "at": "2026-12-06T04:18:01.586Z",
+              "phase": "login",
+              "event": "frame_navigated",
+              "main_frame": true,
+              "url": "https://127.0.0.1:34431/login#/login"
+            },
+            {
+              "at": "2026-12-06T04:18:12.352Z",
+              "phase": "login",
+              "event": "frame_navigated",
+              "main_frame": true,
+              "url": "https://127.0.0.1:34431/login#/quickStart"
+            },
+            {
+              "at": "2026-12-06T04:18:13.330Z",
+              "phase": "login",
+              "event": "frame_navigated",
+              "main_frame": true,
+              "url": "https://127.0.0.1:34431/login#/systemOverview"
+            },
+            {
+              "at": "2026-12-06T04:18:13.832Z",
+              "phase": "native-menu",
+              "event": "frame_navigated",
+              "main_frame": true,
+              "url": "https://127.0.0.1:34431/login#/plugins"
+            },
+            {
+              "at": "2026-12-06T04:18:17.413Z",
+              "phase": "refresh",
+              "event": "frame_navigated",
+              "main_frame": true,
+              "url": "https://127.0.0.1:34431/login#/plugins"
+            }
+          ],
+          "review": {
+            "evidence_sha256": "1bd65963fb09d2b79bf75dcdf4a9e8fff919e48035619b92196f3a6ba1eb07a0",
+            "status": "PASS",
+            "visual_review": {
+              "plugin_after_refresh_1": "Chinese plugin title, navigation, complete layout and two plugin cards with expected versions verified",
+              "plugin_control": "Control panel and plugin source table render correctly",
+              "plugin_market": "Storage, installation controls and built-in installed list render correctly"
+            },
+            "notes": [
+              "Independent fresh snapshot of the recorded final image; no previous test credential used.",
+              "All first-login, password, wizard, guide and plugin-page JavaScript exceptions were included.",
+              "No artificial post-guide delay, response rewriting or protocol override.",
+              "Market page and built-in installed plugins checked; no third-party download or installation.",
+              "Prior build failures remain separate evidence and are not reused as this final build result."
+            ],
+            "snapshot_login_history": null,
+            "runs": [
+              {
+                "status": "PASS",
+                "report_sha256": "8a6ebee2d6ffc68d266018662a76aba110333fa904c8244544c5d5c21b581614",
+                "external_network": null,
+                "request_failure_types": []
+              }
+            ]
+          }
+        },
+        "test_boundaries": {
+          "upstream_direct_online_install_end_to_end_tested": false,
+          "physical_hardware_install_tested": false,
+          "external_plugin_source_download_tested": false,
+          "long_term_routing_stability_tested": false
+        }
+      },
+      "installer_archive": "iKuai_4.0.318_ID10001_OneClick_Install.tar.gz",
+      "installer_archive_sha256": "22ffa43d28071485f10d1e2887f46ed488d96d91bd23cb2f8369038a35c25ffb",
+      "installer_internal_checksums_verified": true
+    },
+    "10002": {
+      "bin": {
+        "source_firmware_sha256": "c4fa523476785c4112dda48e36805c16d3460ec71673676a3a4975ef65176d78",
+        "firmwareid": "10002",
+        "version": "4.0.318",
+        "original_build": "202611301429",
+        "filename": "iKuai8_x64_4.0.318_ID10002_Plugins_LocalAuth_Build202611301429.bin",
+        "sha256": "9925efc0b09f81cbf76822edaa4ab588634495197e50d87773572690845ea719",
+        "bytes": 46748042,
+        "header": {
+          "filename": "iKuai8_x64_4.0.318_ID10002_Plugins_LocalAuth_Build202611301429.bin",
+          "firmwareid": "10002",
+          "version": "4.0.318",
+          "sysbit": "x64",
+          "timestamp": "1796020149",
+          "ext": "0",
+          "length": "46747822",
+          "md5": "b4119d371341d7fd47f3a0f70e790756",
+          "sha256": "c983edef6e9eac369e69364a0e6fba68"
+        },
+        "crypto": {
+          "verified_to_unpack": true,
+          "rsa_checks": [
+            "bb9642f3a823f4f96c27bf01325ccb0a74a7cdb57d7e62c252c2537fae46e571",
+            "c6c4ae1e7444bf7869c2c4eb873376627b4be04d6aff59303112c2fe2f1c28af"
+          ],
+          "cipher_calls": [
+            {
+              "mask1": "0000000000000000000000000000000000000000000000000000000000000000",
+              "mask2": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 34741300
+            },
+            {
+              "mask1": "8eac5e1e916e1b5469ccc424c9f5ccfd5fba12e76f7cfe5c9749d5101cab9913",
+              "mask2": "8eac5e1e916e1b5469ccc424c9f5ccfd5fba12e76f7cfe5c9749d5101cab9913",
+              "size": 34741300
+            }
+          ],
+          "rootfs_sha256": "4b77072ec158e1569b76f778e8cbe3826223377d97c31b6ec98988c578c7ddc4",
+          "plaintext_sha256": "7bef6d1cf05bfe2764db1d4b9ce67692c4b367e7cdeb11e5385c2458115d1020",
+          "payload_sha256": "9fc55ab0ece59ec32808302797059d173d353bd71aef7b8a28321b3106cfb7d9",
+          "compressed_length": 34608508,
+          "allocated_plaintext_length": 34741300,
+          "rootfs_checksum": "22892052",
+          "legacy_runtime_tag": "6c59be32ee609083a554ef37cd8a21c8",
+          "xz_roundtrip": true,
+          "boot_tested": true
+        },
+        "filesystem_checks": true,
+        "container_reread": true,
+        "boot_tested": true,
+        "local_authorization": true,
+        "native_upgrade_passed": true,
+        "native_upgrade_from": "4.0.317",
+        "native_upgrade_evidence_sha256": "bd391f1f78ebef44d9827a00e760de0f5021c8cb9037facb8404be195042914e"
+      },
+      "rootfs_changes": {
+        "lib/modules/5.10.194/ik_core.ko": {
+          "sha256": "d90eb304c7d19577014f0c7a80a4cfbf19133398e6dd8f5e2f4bdb3dc734f2a9",
+          "size": 1210464,
+          "mode": "0o100644",
+          "original_sha256": "c5d71721c2e5316619778d03159a88864fd391d794f562c5850bc2810d22a9cd"
+        },
+        "sbin/sysinit": {
+          "sha256": "543ee47169c410c5f9155bf4279318d372eb177147b2bb38c100f5b998241ee6",
+          "size": 62706,
+          "mode": "0o100775",
+          "original_sha256": "fc29d739a382f4cab7a16a0d91d35a5472f4f43b0e74a17cb007919b539303a7"
+        },
+        "usr/bin/chrootmgt": {
+          "sha256": "424bd64874c3d6aa67e4f3a11d0f137a0adb90cb37096ba7836c2763f5b93c62",
+          "size": 5252,
+          "mode": "0o100755",
+          "original_sha256": null
+        },
+        "usr/ikuai/script/auth_code.sh": {
+          "sha256": "f551dee5be171ff4a4e7883796c704786ac43408c6f457aa23320660c935db6f",
+          "size": 865,
+          "mode": "0o100775",
+          "original_sha256": "955a655fac106da3f63164364a1ca1c25f7778a0cdb923fbdf82e502df4586f8"
+        },
+        "usr/ikuai/script/cloud_remote_guard.sh": {
+          "sha256": "398a738c14e154ce03afbb5ba596e8b182263b199cbff17f7d89a04566c1b670",
+          "size": 14737,
+          "mode": "0o100755",
+          "original_sha256": null
+        },
+        "usr/ikuai/script/ikmessages.sh": {
+          "sha256": "cf4adcd29ef95b13ded2fefba0f281d501346991d496e93f27455d3c6381099a",
+          "size": 2805,
+          "mode": "0o100775",
+          "original_sha256": "842e8dba15b8282e5aef0fe762acbebe14711a299365b2a3c706a78e5e342c7e"
+        },
+        "usr/ikuai/script/init_plugins.sh": {
+          "sha256": "f3d8a9cd3dc0b9c6120987a1f636a4e4c86d8e8495b07fc594a24a312b232056",
+          "size": 2558,
+          "mode": "0o100755",
+          "original_sha256": null
+        },
+        "usr/ikuai/script/plugin_ctpanel.sh": {
+          "sha256": "0de5cd4c92dd2672ad3858240ea094044cb325d497735ad7a8e187cb76919f34",
+          "size": 7627,
+          "mode": "0o100755",
+          "original_sha256": null
+        },
+        "usr/ikuai/script/plugin_pgstore.sh": {
+          "sha256": "9e0efbd33ef3b70b44d9d238e52554188e8c8a969809ec46fbd236935efc3cfa",
+          "size": 11450,
+          "mode": "0o100755",
+          "original_sha256": null
+        },
+        "usr/ikuai/script/plugins.sh": {
+          "sha256": "de221167f84b395d1eb110e8e6cb9dada6c131fce6d20ba30ef578b128c3617f",
+          "size": 530,
+          "mode": "0o100755",
+          "original_sha256": null
+        },
+        "usr/ikuai/script/rc": {
+          "sha256": "8f03f62e794a6b7afd0f1ddd5e99037b2f2dc4c7b8a33732ecfd0f9bca413708",
+          "size": 37390,
+          "mode": "0o100775",
+          "original_sha256": "a08fc103b09178fd8f02cdf6059e639da10761a1a43418f7f22714cfe0b7c245"
+        },
+        "usr/ikuai/script/register.sh": {
+          "sha256": "7cd32316d3325473ee8781b3f4a1eef4797124b2a48768ef3e72192bff1ae5ed",
+          "size": 22170,
+          "mode": "0o100775",
+          "original_sha256": "ffdc24529e034fdbf8f1b1307179447bfb65c90ed9b8f10208d2e742384e3d37"
+        },
+        "usr/ikuai/script/utils/monitor_process.sh": {
+          "sha256": "1d861d74f75736e807b6cab91b731bb712acae95f7469ca1cd113924c60bbf27",
+          "size": 13361,
+          "mode": "0o100775",
+          "original_sha256": "f20e58e3107a714e24588cd5a93d0e62f6b510aec38153f300ec41367eb64993"
+        },
+        "usr/ikuai/www/json/menu.json": {
+          "sha256": "2a5420f8c916a99ea619b365233c79c920deded35a7ece48fe63d53694990b1b",
+          "size": 35754,
+          "mode": "0o100664",
+          "original_sha256": "65648eca8c5ec3a4b129aedef87fdee459253c58d1ed59ef4490c7caa71a793e"
+        },
+        "usr/ikuai/www/plugins/01.ctpanel/index.html": {
+          "sha256": "26861ec9693f55c9c118763d081b17daf032b4a93effeb0cb3421a4eecce1548",
+          "size": 19494,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/plugins/01.ctpanel/logo.png": {
+          "sha256": "b84bd0f822d5e14ac78a6bb879063a4384f3f5034baa709e35f0f9098c7d8134",
+          "size": 16230,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/plugins/01.ctpanel/metadata.json": {
+          "sha256": "afa2074aa989330d18766f8a837c8ff06d801e9116281eb1b0e286323d8634cb",
+          "size": 354,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/plugins/02.pgstore/index.html": {
+          "sha256": "131d3f8388e95788b761d03e81fb5ccbc21811e9ed23f8603e00e55489917a73",
+          "size": 23985,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/plugins/02.pgstore/logo.png": {
+          "sha256": "336411db604e2428b7ab5c3b75eae22e2a3d9785b5e17e18a15d26aa8e977c9e",
+          "size": 18965,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/plugins/02.pgstore/metadata.json": {
+          "sha256": "cba6336fda4d8b6fb3938f11013c708be1b85384073340211e129fed5c8c24e1",
+          "size": 327,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/plugins/index.html": {
+          "sha256": "ce57a173c1921f7c8bc18c7d8e3dbc42594d5738e30215cbb0ec606ef7093a17",
+          "size": 3258,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/css/element.css.gz": {
+          "sha256": "6130130e7f07bafed76abfe13b5f3ea0836009cd265a88212b04dcaee8ff5ee5",
+          "size": 36362,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/css/fonts/element-icons.ttf": {
+          "sha256": "a30f5b3ba6a48822eae041e0ca5412a289125e4ba661d047dae565ac43b4a6b2",
+          "size": 55956,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/css/plugin.css.gz": {
+          "sha256": "19240d909485a5362737201d73e6dbed9848cc572f26375b6f91149cf72caabf",
+          "size": 98855,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/js/element.js.gz": {
+          "sha256": "ed9d71e764ab72cd9d2cd2b7dbd7420ab5e431dfb8147fbbc9d51434939b6c34",
+          "size": 175261,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/js/index-DlW6M3iE.js": {
+          "sha256": "1335f352ec12fc73fc61129fe01af34d400d3df777963bf57dba116366f5e20a",
+          "size": 984589,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/js/index-DlW6M3iE.js.gz": {
+          "sha256": "5084b5da85a15792e26559fa600308d9b1712246ebbdbb26b7bfa5892ed52f07",
+          "size": 219877,
+          "mode": "0o100664",
+          "original_sha256": "0d8878198cb09ef07ec8527e1ee058ce812f89373b719593055e69fe0716c279"
+        },
+        "usr/ikuai/www/static/js/plugin.js": {
+          "sha256": "2dae47aa668a992f5cbfd766923a8d4119490c831fe2a76a27a818d962d18d4c",
+          "size": 2611,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/js/plugin.js.gz": {
+          "sha256": "49e39711c50cc89f3c89a8ce2325def6b042af60e8eb7b1334c938f2c2b65e3e",
+          "size": 1057,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/js/vue.js": {
+          "sha256": "7615ee91ecd6f0b8741e5fe11a690905bacd8b28de191577d0193f1776bb40f5",
+          "size": 93583,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/js/vue.js.gz": {
+          "sha256": "bb36e5258b829b325ef0a742ea46f07f89eb3d3ae9c566c6cb99576dc0035fae",
+          "size": 33961,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/js/workspace-tHE-Mqug.js": {
+          "sha256": "449e86fb84aa9fb59d0fad76606fbe482e739092dd0a579dce2f9e7f5b04a70a",
+          "size": 422884,
+          "mode": "0o100644",
+          "original_sha256": null
+        },
+        "usr/ikuai/www/static/js/workspace-tHE-Mqug.js.gz": {
+          "sha256": "999253ad777a36fcae9278b943fd6e1b0d13aa9e8174d365bd2ffc6fa9df965c",
+          "size": 122641,
+          "mode": "0o100664",
+          "original_sha256": "da9eaa14d698ad6e3103a088797a1f5b8e16909108a6bacb03aea9dfb3a72896"
+        },
+        "usr/openresty/lua/lib/webman.lua": {
+          "sha256": "857ae47c11af1a14200e8aaccceba1632ba9b9f4797e6cdad15369b7819a114e",
+          "size": 49599,
+          "mode": "0o100775",
+          "original_sha256": "4dd6a20829f1a20ca105610790b6bb5868c1b5d4741bbd19d671404099b751b6"
+        }
+      },
+      "image": {
+        "firmware_filename": "iKuai8_x64_4.0.318_ID10002_Plugins_LocalAuth_Build202611301429.bin",
+        "firmware_sha256": "9925efc0b09f81cbf76822edaa4ab588634495197e50d87773572690845ea719",
+        "image_filename": "iKuai8_x64_4.0.318_ID10002_Plugins_LocalAuth_Build202611301429_EFI_eth0-WAN-Web.img.gz",
+        "firmwareid": "10002",
+        "version": "4.0.318",
+        "official_build": "202611301429",
+        "firmware_header": {
+          "filename": "iKuai8_x64_4.0.318_ID10002_Plugins_LocalAuth_Build202611301429.bin",
+          "firmwareid": "10002",
+          "version": "4.0.318",
+          "sysbit": "x64",
+          "timestamp": "1796020149",
+          "ext": "0",
+          "length": "46747822",
+          "md5": "b4119d371341d7fd47f3a0f70e790756",
+          "sha256": "c983edef6e9eac369e69364a0e6fba68"
+        },
+        "expected_candidate_sha256_verified": true,
+        "template_sha256": "e9b78f8d873c0440b9ab251fe48c4af5abb5d3c669579ab7aeb32dc945fe65fc",
+        "raw_sha256": "62454e0f8acef3bee4d569fe74e6c35e3b8636bf4c8cb5eaf05662e68f799ef3",
+        "gzip_sha256": "30ed8311d5acc14abe6d3f6d5f9016abe9fc372ba10543bffe9e86bed5454607",
+        "raw_bytes": 268435456,
+        "kernel_sha256": "2cef4334af77b8c17f1089f7145528d76c8e3569a979b5edd0d8afbb26f9c7ea",
+        "encrypted_rootfs_sha256": "9fc55ab0ece59ec32808302797059d173d353bd71aef7b8a28321b3106cfb7d9",
+        "hook_sha256": "3bd0bc95bf40e1fa5ab1aa2b566d44356ad695abdb4f24fae9507f059dfb39f5",
+        "firstboot_path": "/etc/mnt/ikuai_firstboot.sh",
+        "partitions": {
+          "1": [
+            2048,
+            102400,
+            131
+          ],
+          "2": [
+            104448,
+            10240,
+            131
+          ],
+          "3": [
+            114688,
+            102400,
+            131
+          ],
+          "5": [
+            219136,
+            286720,
+            131
+          ],
+          "6": [
+            514048,
+            10240,
+            239
+          ]
+        },
+        "boot_mode": "x86_64 UEFI fallback + legacy BIOS; serial console default",
+        "defaults": "eth0 -> wan1, DHCP, WAN Web enabled; initialize once",
+        "filesystem_checks_passed": true,
+        "final_gzip_roundtrip": true,
+        "final_partition_map_checked": true,
+        "final_boot_payloads_match_bin": true,
+        "config_and_log_filesystems_created_fresh": true,
+        "device_identity_partition_zeroed": true,
+        "boot_tested": true,
+        "firstboot_initializer_compatibility": {
+          "passed": true,
+          "evidence_sha256": "3677fc2f64c16847dc8257abbb3a36dad7df2243bafb09239b77b726b728ef2c",
+          "official_rootfs_sha256": "21d90d658b49012f39c3d8171619340ce064393318b0f5479f002908663fdf2c",
+          "official_cleanup_preserved": true,
+          "independent_script_survives_official_cleanup_fixture": true,
+          "schema_compatible": true,
+          "subsequent_user_change_preserved_in_fixture": true,
+          "scope": "Official cleanup paths and SQLite fixture; actual final-image UEFI boot recorded separately"
+        },
+        "initial_firstboot_failure_and_repair": {
+          "initial_candidate_not_delivered": true,
+          "observed_on_ID10001_UEFI": true,
+          "cause": "Official 318 restore_factory_default deletes /etc/mnt/deve.sh before boot_begin",
+          "change": "Move initializer and rc hook to /etc/mnt/ikuai_firstboot.sh; preserve official cleanup",
+          "prior_failure_evidence_retained": true
+        },
+        "native_first_use_guide_fix": {
+          "cause": "Official 600 ms guide cleanup removes a missing node and may navigate back to a captured stale route",
+          "minimal_change": "Guard missing guide nodes; replace state only while the current HashRouter pathname still equals the captured route; do not navigate or modify a new route state",
+          "original_600ms_timer_preserved": true,
+          "official_workspace_sha256": "a0e0508807654533e82204109cd882181ca73fb7bc01a24db113934d91eafeb1",
+          "final_workspace_sha256": "449e86fb84aa9fb59d0fad76606fbe482e739092dd0a579dce2f9e7f5b04a70a",
+          "final_workspace_gzip_sha256": "999253ad777a36fcae9278b943fd6e1b0d13aa9e8174d365bd2ffc6fa9df965c",
+          "node_and_route_callback_fixtures_passed": true,
+          "callback_tests": {
+            "original_missing_node_reproduces_error": {
+              "removed": 0,
+              "replaced": 0,
+              "delay": 600,
+              "error": "TypeError: removeChild target is not a Node"
+            },
+            "original_existing_node": {
+              "removed": 1,
+              "replaced": 1,
+              "delay": 600,
+              "error": null
+            },
+            "original_changed_route_reproduces_stale_navigation": {
+              "removed": 1,
+              "replaced": 1,
+              "delay": 600,
+              "error": null
+            },
+            "fixed_missing_node_preserves_route_cleanup": {
+              "removed": 0,
+              "replaced": 1,
+              "delay": 600,
+              "error": null
+            },
+            "fixed_existing_node_preserves_behavior": {
+              "removed": 1,
+              "replaced": 1,
+              "delay": 600,
+              "error": null
+            },
+            "changed_route_missing_node_no_navigation": {
+              "removed": 0,
+              "replaced": 0,
+              "delay": 600,
+              "error": null
+            },
+            "changed_route_existing_node_no_navigation": {
+              "removed": 1,
+              "replaced": 0,
+              "delay": 600,
+              "error": null
+            },
+            "same_route_query_fragment_uses_pathname": {
+              "removed": 1,
+              "replaced": 1,
+              "delay": 600,
+              "error": null
+            },
+            "changed_route_query_fragment_no_navigation": {
+              "removed": 1,
+              "replaced": 0,
+              "delay": 600,
+              "error": null
+            },
+            "same_route_missing_slash_matches_official_hash_history": {
+              "removed": 1,
+              "replaced": 1,
+              "delay": 600,
+              "error": null
+            },
+            "passed": true
+          },
+          "fix_evidence_sha256": "37ca7975986962e6dfcfd7e884dce65009e4016a8c78fb6a49b504c081d6ef7f",
+          "rebuild_evidence_sha256": "7b59b7ee0e6fdf648dd60a55b2a74e4313b6cbdb8503fd61fd1136b19a74297b",
+          "rootfs_catalog_evidence_sha256": "075667b77f6ae9756f6962a733a9fe35357e4672b66800e1c561f44f2b8eff18",
+          "rootfs_sha256": "4b77072ec158e1569b76f778e8cbe3826223377d97c31b6ec98988c578c7ddc4",
+          "catalog_entries_compared": 3421,
+          "only_changed_files": [
+            "usr/ikuai/www/static/js/workspace-tHE-Mqug.js.gz",
+            "usr/ikuai/www/static/js/workspace-tHE-Mqug.js"
+          ],
+          "all_other_files_permissions_links_and_ownership_identical": true,
+          "superseded_firmware_sha256": "52a977e66482b4f31753f563c08922ab53c5584e8129cbc9fd61f5dc4ce3e4cf",
+          "new_hash_runtime_evidence_required": true,
+          "historical_pre_fix_fresh_validation": {
+            "observed_on_ID": "10002",
+            "firmware_sha256": "31b47ca06e43046b809220549caaf3b292f3842a328c8648e112a7823d855290",
+            "raw_image_sha256": "487d8f1b3113c49daeaad0afb8841a0c39acbc848c8837a884a534cb245d6077",
+            "observed_error": "TypeError: Failed to execute 'removeChild' on 'Node': parameter 1 is not of type 'Node'.",
+            "phase": "login",
+            "strict_acceptance_passed": false,
+            "corrected_nonpass": true,
+            "original_harness_status_is_not_accepted": true,
+            "original_harness_ignored_login_phase_error": true,
+            "audited_evidence_sha256": "4106821db89b209dbc6263fa10bb1cb106254cdd7f4d18f96a4a55371a78ef2f",
+            "original_run_evidence_sha256": "23eb767b2106cb10c2d6ff044aa44216a7da41224c611603c31676067158a009",
+            "not_reused_as_new_hash_validation": true,
+            "acceptance": "CORRECTED_NONPASS"
+          },
+          "historical_null_guard_only_validation": {
+            "acceptance": "NONPASS",
+            "observed_on_ID": "10001",
+            "firmware_sha256": "25279f6894155394abdf1e56c60ae1b56caeb1195db3d49b41f3c072c21d8de9",
+            "raw_image_sha256": "98bc917832b39b3f0aa9cee5fae94b19caffc6d8c7f19adcc2b36da5842f0763",
+            "browser_evidence_sha256": "a55204e0d3f06762e7ff13e379dbcb10468525887e8e1717ac9e2d1fb2ac2c1b",
+            "page_error_count": 0,
+            "plugin_document_requested_then_returned_to_system_overview": true,
+            "reason": "Original delayed route-state replace navigated back after the user opened the plugin page",
+            "not_reused_as_new_hash_validation": true
+          },
+          "new_hash_runtime_validation_passed": true,
+          "final_fresh_browser_evidence_sha256": "ca030bfe2f7fd5e5781dd19ed710f9d64e9bb55084599e2e82491015c4bbfc3c",
+          "final_API_evidence_sha256": "caec1336ae304593a2ce2084cd1c49afd38b3726ffd1e484d36d2b4f96b3d0cb",
+          "final_native_upgrade_evidence_sha256": "bd391f1f78ebef44d9827a00e760de0f5021c8cb9037facb8404be195042914e",
+          "fresh_default_login_actual_hint_dismissal_zero_delay_zero_pageerrors": true,
+          "plugin_route_remains_after_delayed_callback": true
+        },
+        "UEFI_VM_validation": {
+          "passed": true,
+          "memory_mib": 4096,
+          "api_evidence_sha256": "caec1336ae304593a2ce2084cd1c49afd38b3726ffd1e484d36d2b4f96b3d0cb",
+          "checks": {
+            "exact_version_and_build": true,
+            "local_auth_status_1": true,
+            "plugin_APIs_available": true,
+            "cloud_remote_disabled": true,
+            "eth0_DHCP_WAN": true,
+            "WAN_Web_enabled": true,
+            "source_image_unchanged": true
+          },
+          "startup_failed_attempts": [
+            {
+              "phase": "boot_login",
+              "error": "<urlopen error _ssl.c:1112: The handshake operation timed out>"
+            }
+          ],
+          "browser_interaction_tested": true,
+          "physical_hardware_tested": false,
+          "vm_stopped_after_browser_check": true,
+          "source_image_unchanged_after_browser_check": true,
+          "cleanup_evidence_sha256": "1629103c38fc6eafbcecc899bcc0887f9237e1c4feb5544af21425f8803cdd58"
+        },
+        "native_upgrade_validation": {
+          "passed": true,
+          "from_version": "4.0.317",
+          "to_version": "4.0.318",
+          "memory_mib": 4096,
+          "evidence_sha256": "bd391f1f78ebef44d9827a00e760de0f5021c8cb9037facb8404be195042914e",
+          "checks": {
+            "final_sha_verified_by_native_parser": true,
+            "upload_parse_write_reboot": true,
+            "local_auth_status_1": true,
+            "plugin_APIs_available": true,
+            "LAN_persistent_configuration_preserved": true,
+            "WAN_persistent_configuration_preserved": true
+          },
+          "DHCP_persistent_configuration_preserved": true,
+          "plugin_source_fixture_preserved": true,
+          "source_hash_unchanged": true
+        },
+        "browser_validation": {
+          "passed": true,
+          "status": "PASS",
+          "evidence_sha256": "ca030bfe2f7fd5e5781dd19ed710f9d64e9bb55084599e2e82491015c4bbfc3c",
+          "snapshot_name": "uefi10002-v5",
+          "default_admin_first_login": true,
+          "password_changed_snapshot": true,
+          "native_guide_dismiss_events": [
+            {
+              "at": "2026-12-06T04:20:36.289Z",
+              "phase": "login",
+              "event": "dismiss_native_first_use_hint",
+              "click_completed_at": "2026-12-06T04:20:36.310Z"
+            }
+          ],
+          "guide_settle_ms": 0,
+          "all_pageerrors_from_initial_login_included": true,
+          "memory_mib": 4096,
+          "actual_firmware_assets": true,
+          "response_content_unmodified": true,
+          "stages": {
+            "real_login": {
+              "passed": true
+            },
+            "native_menu_portal_and_title": {
+              "passed": true,
+              "stylesheets_loaded": true,
+              "expected_plugin_versions": true
+            },
+            "control_panel": {
+              "passed": true
+            },
+            "market_installed_list": {
+              "passed": true
+            },
+            "refresh": {
+              "passed": true,
+              "first_attempt_passed": true
+            }
+          },
+          "first_login_password_changed_only_in_snapshot": true,
+          "first_boot_wizard_skipped": true,
+          "prior_runs_on_same_snapshot": [],
+          "refresh_attempts": [
+            {
+              "attempt": 1,
+              "passed": true,
+              "network_event_start": 245,
+              "network_event_end": 333
+            }
+          ],
+          "local_request_failure_count": 2,
+          "page_error_count": 0,
+          "total_recorded_page_error_count": 0,
+          "page_errors": [],
+          "serial_oom_scan_before_ui": {
+            "available": true,
+            "matched_lines": []
+          },
+          "serial_oom_scan_after_ui": {
+            "available": true,
+            "matched_lines": []
+          },
+          "no_stale_route_return_after_plugin_navigation": true,
+          "first_actual_refresh_passed": true,
+          "guide_callback_window_elapsed_before_refresh": true,
+          "main_frame_navigation": [
+            {
+              "at": "2026-12-06T04:20:23.318Z",
+              "phase": "login",
+              "event": "frame_navigated",
+              "main_frame": true,
+              "url": "https://127.0.0.1:34432/login#/login"
+            },
+            {
+              "at": "2026-12-06T04:20:23.473Z",
+              "phase": "login",
+              "event": "frame_navigated",
+              "main_frame": true,
+              "url": "https://127.0.0.1:34432/login#/login"
+            },
+            {
+              "at": "2026-12-06T04:20:33.312Z",
+              "phase": "login",
+              "event": "frame_navigated",
+              "main_frame": true,
+              "url": "https://127.0.0.1:34432/login#/quickStart"
+            },
+            {
+              "at": "2026-12-06T04:20:35.684Z",
+              "phase": "login",
+              "event": "frame_navigated",
+              "main_frame": true,
+              "url": "https://127.0.0.1:34432/login#/systemOverview"
+            },
+            {
+              "at": "2026-12-06T04:20:36.323Z",
+              "phase": "native-menu",
+              "event": "frame_navigated",
+              "main_frame": true,
+              "url": "https://127.0.0.1:34432/login#/systemOverview"
+            },
+            {
+              "at": "2026-12-06T04:20:36.333Z",
+              "phase": "native-menu",
+              "event": "frame_navigated",
+              "main_frame": true,
+              "url": "https://127.0.0.1:34432/login#/plugins"
+            },
+            {
+              "at": "2026-12-06T04:20:40.855Z",
+              "phase": "refresh",
+              "event": "frame_navigated",
+              "main_frame": true,
+              "url": "https://127.0.0.1:34432/login#/plugins"
+            }
+          ],
+          "review": {
+            "evidence_sha256": "3616ad38b9263fec2d60a073e2bc131c4a5f6ee5d3ba3a87109256998eda7b4f",
+            "status": "PASS",
+            "visual_review": {
+              "plugin_after_refresh_1": "Chinese plugin title, navigation, complete layout and two plugin cards with expected versions verified",
+              "plugin_control": "Control panel and plugin source table render correctly",
+              "plugin_market": "Storage, installation controls and built-in installed list render correctly"
+            },
+            "notes": [
+              "Independent fresh snapshot of the recorded final image; no previous test credential used.",
+              "All first-login, password, wizard, guide and plugin-page JavaScript exceptions were included.",
+              "No artificial post-guide delay, response rewriting or protocol override.",
+              "Market page and built-in installed plugins checked; no third-party download or installation.",
+              "Prior build failures remain separate evidence and are not reused as this final build result."
+            ],
+            "snapshot_login_history": null,
+            "runs": [
+              {
+                "status": "PASS",
+                "report_sha256": "ca030bfe2f7fd5e5781dd19ed710f9d64e9bb55084599e2e82491015c4bbfc3c",
+                "external_network": null,
+                "request_failure_types": []
+              }
+            ]
+          }
+        },
+        "test_boundaries": {
+          "upstream_direct_online_install_end_to_end_tested": false,
+          "physical_hardware_install_tested": false,
+          "external_plugin_source_download_tested": false,
+          "long_term_routing_stability_tested": false
+        }
+      },
+      "installer_archive": "iKuai_4.0.318_ID10002_OneClick_Install.tar.gz",
+      "installer_archive_sha256": "8fca729ab50d286f9b1f4a732b594c333828622b1c83f47af564f1b3053af397",
+      "installer_internal_checksums_verified": true
+    }
+  },
+  "deliverables": [
+    {
+      "file": "iKuai8_x64_4.0.318_ID10001_Plugins_LocalAuth_Build202611301429.bin",
+      "bytes": 46748201,
+      "sha256": "a6ce3517d335e3dc3c78fc14f35fecda5685ba7892b8ece9a86d5ce7bea22d88"
+    },
+    {
+      "file": "iKuai8_x64_4.0.318_ID10001_Plugins_LocalAuth_Build202611301429_EFI_eth0-WAN-Web.img.gz",
+      "bytes": 47331880,
+      "sha256": "9cf53013d20258be64e9271a7bff48b68e92a1e43313cf2a0d9d295c42e2e6b7"
+    },
+    {
+      "file": "iKuai8_x64_4.0.318_ID10002_Plugins_LocalAuth_Build202611301429.bin",
+      "bytes": 46748042,
+      "sha256": "9925efc0b09f81cbf76822edaa4ab588634495197e50d87773572690845ea719"
+    },
+    {
+      "file": "iKuai8_x64_4.0.318_ID10002_Plugins_LocalAuth_Build202611301429_EFI_eth0-WAN-Web.img.gz",
+      "bytes": 47331745,
+      "sha256": "30ed8311d5acc14abe6d3f6d5f9016abe9fc372ba10543bffe9e86bed5454607"
+    },
+    {
+      "file": "iKuai_4.0.318_ID10001_OneClick_Install.tar.gz",
+      "bytes": 47134756,
+      "sha256": "22ffa43d28071485f10d1e2887f46ed488d96d91bd23cb2f8369038a35c25ffb"
+    },
+    {
+      "file": "iKuai_4.0.318_ID10002_OneClick_Install.tar.gz",
+      "bytes": 47134573,
+      "sha256": "8fca729ab50d286f9b1f4a732b594c333828622b1c83f47af564f1b3053af397"
+    }
+  ]
+}

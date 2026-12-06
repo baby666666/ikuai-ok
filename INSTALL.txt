@@ -1,0 +1,48 @@
+iKuai 4.0.318 / Build202611301429 插件与本地授权
+发布日期：2026-12-05
+Release：https://github.com/baby666666/ikuai-ok/releases/tag/v4.0.318-plugins-localauth
+
+在线一键安装（主要入口）
+在目标 x86_64 Linux 服务器上以 root 执行，目标系统至少需要4GB内存。
+安装会清空系统盘全部分区和数据；上游脚本识别并选择系统盘。
+先备份数据。准备完成后按提示手动reboot，重启后开始安装。
+
+10001 · 国内
+curl -fL https://cnb.cool/bin456789/reinstall/-/git/raw/main/reinstall.sh -o reinstall.sh && bash reinstall.sh dd --img 'https://ghfast.top/https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-plugins-localauth/iKuai8_x64_4.0.318_ID10001_Plugins_LocalAuth_Build202611301429_EFI_eth0-WAN-Web.img.gz'
+
+10001 · 国外
+curl -fL https://raw.githubusercontent.com/bin456789/reinstall/main/reinstall.sh -o reinstall.sh && bash reinstall.sh dd --img 'https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-plugins-localauth/iKuai8_x64_4.0.318_ID10001_Plugins_LocalAuth_Build202611301429_EFI_eth0-WAN-Web.img.gz'
+
+10002 · 国内
+curl -fL https://cnb.cool/bin456789/reinstall/-/git/raw/main/reinstall.sh -o reinstall.sh && bash reinstall.sh dd --img 'https://ghfast.top/https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-plugins-localauth/iKuai8_x64_4.0.318_ID10002_Plugins_LocalAuth_Build202611301429_EFI_eth0-WAN-Web.img.gz'
+
+10002 · 国外
+curl -fL https://raw.githubusercontent.com/bin456789/reinstall/main/reinstall.sh -o reinstall.sh && bash reinstall.sh dd --img 'https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-plugins-localauth/iKuai8_x64_4.0.318_ID10002_Plugins_LocalAuth_Build202611301429_EFI_eth0-WAN-Web.img.gz'
+
+国内命令的ghfast.top是第三方GitHub下载中转；国外命令直接下载GitHub。
+连接可用性取决于实际网络。
+
+首次登录
+新装预设eth0绑定wan1、DHCP、WAN Web开启。管理地址：https://服务器IP/
+默认admin/admin，首次登录按页面要求设置新密码。
+网络向导可选“稍后配置”使用预设DHCP WAN；使用提示点“我知道了”继续。
+云管理绑定提示可关闭，本地授权无需绑定。
+静态地址、特殊VPS网络、多网卡顺序请按实际环境配置。
+
+已有系统升级
+备份配置后，在原生升级页面上传匹配当前firmwareid的BIN。
+4.0.318官方提示不支持直接回退旧版；如需保留回退能力，请先在“系统设置→版本快照”创建快照。
+10001和10002不能通过改文件名混用。下载入口见上述Release。
+独立IMG.GZ与TAR内镜像相同；TAR仅为Live/救援环境离线安装高级选项。
+离线操作见包内INSTALL.txt。SHA256SUMS可用sha256sum -c SHA256SUMS核对。
+
+本次验证与限制
+10001：4GB 隔离虚拟机中，4.0.317→4.0.318 原生升级、LAN/WAN/DHCP及插件源配置保留、UEFI新装启动、本地授权、插件API、真实登录、插件页面、样式、控制面板和插件市场均通过；刷新首次通过。
+
+10002：4GB 隔离虚拟机中，4.0.317→4.0.318 原生升级、LAN/WAN/DHCP及插件源配置保留、UEFI新装启动、本地授权、插件API、真实登录、插件页面、样式、控制面板和插件市场均通过；刷新首次通过。
+
+已修复318首次恢复默认设置删除旧初始化脚本导致新装WAN未配置的问题；使用独立初始化脚本名并保留官方清理行为。另为官方首次引导定时器补上节点存在性和当前页面检查，避免重复删除节点的removeChild异常及过期回调造成页面回跳，同时保留原页面正常的引导状态清理。修复前的记录已保留，最终镜像另行验证且浏览器JavaScript错误为0。两种原生升级验证均对应最终BIN哈希，测试后的源镜像未被改动。
+
+以上为本次4.0.318验证结果，不继承4.0.317的浏览器结论。官方提示4.0.318不能直接回退，升级前如需回退能力请先创建版本快照。
+
+四条在线命令调用上游脚本；TAR 内脚本的哈希保护、拒绝路径和 dry-run 检查不代表上游直接命令已验收。公开直接命令的在线端到端重装、实体硬件写盘、外部插件源下载和长期路由稳定性尚未测试。

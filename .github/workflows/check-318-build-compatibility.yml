@@ -1,0 +1,88 @@
+name: Check 4.0.318 build input compatibility
+on:
+  push:
+    branches: ['dev/318-nativerouting-mobile']
+    paths: ['.github/workflows/check-318-build-compatibility.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Fetch exact release inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p target reference
+          gh release download v4.0.318-plugins-localauth --repo baby666666/ikuai-ok --dir target --pattern BUILD_REPORT.json --pattern '*ID10002*.bin' --pattern '*ID10002*.img.gz'
+          gh release download v1.0 --repo baby666666/test --dir reference --pattern NativeRouting-1.0-Formal-AI-Rebuild.tar.gz
+      - name: Validate version-specific input contracts and reusable resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python3 - <<'PY'
+          import ast, gzip, hashlib, json, re, struct, tarfile
+          from pathlib import Path
+          def digest(path):
+              with path.open('rb') as f:
+                  return hashlib.file_digest(f,'sha256').hexdigest()
+          target=Path('target')
+          reference=Path('reference/NativeRouting-1.0-Formal-AI-Rebuild.tar.gz')
+          report=json.loads((target/'BUILD_REPORT.json').read_text())
+          assert report['version']=='4.0.318'
+          assert digest(reference)=='e5143e12fbc8eaccaeab89fae07b36c3b68714ccb19d74975b49d078e4ff40c5'
+          binpath=next(target.glob('*.bin'))
+          imgpath=next(target.glob('*.img.gz'))
+          assert digest(binpath)=='9925efc0b09f81cbf76822edaa4ab588634495197e50d87773572690845ea719'
+          assert digest(imgpath)=='30ed8311d5acc14abe6d3f6d5f9016abe9fc372ba10543bffe9e86bed5454607'
+          print('Target binary and image checksum: PASS')
+          with gzip.open(imgpath,'rb') as f:
+              mbr=f.read(512)
+          assert len(mbr)==512 and mbr[510:512]==b'\x55\xaa'
+          partitions=[]
+          for i in range(4):
+              entry=mbr[446+i*16:462+i*16]
+              start,length=struct.unpack_from('<II',entry,8)
+              if length: partitions.append({'slot':i+1,'start':start,'sectors':length,'type':entry[4]})
+          print('Target disk partition summary:',json.dumps(partitions))
+          template=report['variants']['10002']['image']['template_sha256']
+          print('3.7.26 documented template hash matches target:',template=='e9b78f8d873c0440b9ab251fe48c4af5abb5d3c669579ab7aeb32dc945fe65fc')
+          print('Target version:',report['version'],'build:',report['official_build'])
+          print('Target package format:',report['original_firmware_verification']['format'])
+          prefix='NativeRouting-1.0-Formal-AI-Rebuild/'
+          version_re=re.compile(r'(?<![0-9])(?:3\.7\.2[67]|4\.0\.318)(?![0-9])')
+          def values(obj):
+              if isinstance(obj,dict):
+                  for value in obj.values(): yield from values(value)
+              elif isinstance(obj,list):
+                  for value in obj: yield from values(value)
+              elif isinstance(obj,str): yield obj
+          with tarfile.open(reference,'r:gz') as archive:
+              files={m.name:m for m in archive.getmembers() if m.isfile()}
+              def read(name):
+                  m=files[prefix+name]
+                  assert m.size<=2_000_000
+                  return archive.extractfile(m).read().decode('utf-8')
+              manifest=read('source/materials/base/input-bundle.json')
+              old=json.loads(manifest)
+              source=read('source/tools/rebuild.py')
+              tree=ast.parse(source)
+              literals=[n.value for n in ast.walk(tree) if isinstance(n,ast.Constant) and isinstance(n.value,str)]
+              print('Reference input manifest version tokens:',sorted(set(version_re.findall(manifest))))
+              print('Reference build CLI options:', sorted({v for v in literals if re.fullmatch(r'--[a-zA-Z][a-zA-Z0-9-]*',v)}))
+              print('Reference rebuild version literals:',sorted({x for v in literals for x in version_re.findall(v)}))
+              for value in values(old):
+                  if re.fullmatch(r'[A-Za-z0-9_./-]+\.(?:bin|img\.gz|tar\.gz)',value):
+                      print('Pinned input name:',value)
+              print('4.0.318 listed in input manifest:',bool(re.search(r'4\.0\.318',manifest)))
+              print('Target published BIN hash listed in reference input manifest:',digest(binpath) in set(values(old)))
+              print('Target original source hash listed in reference input manifest:',report['source']['sha256'] in set(values(old)))
+              print('Reference archive target build sources present:',sum(1 for n in files if '/4.0.318/' in n or '/port-318/' in n))
+          print('SCOPE: read-only compatibility preflight; no firmware code executed or modified; no package built.')
+          PY

@@ -1,0 +1,104 @@
+/* Responsive presentation only. Bind these attributes to the actual native
+   components after identifying their render contracts. No API or route changes.
+   Mark only the currently active, authorized leaf navigation container. */
+@media (max-width: 767px) {
+  [data-ik-mobile-page],
+  [data-ik-mobile-content] {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+  }
+  [data-ik-mobile-leaves="active"]:not([hidden]):not([aria-hidden="true"]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    gap: 8px;
+    min-inline-size: 0;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    height: auto;
+    max-height: none;
+    box-sizing: border-box;
+    padding: 8px 0;
+  }
+  [data-ik-mobile-leaves="active"] > [data-ik-mobile-item] {
+    min-inline-size: 0;
+    inline-size: auto;
+    max-inline-size: 100%;
+    height: auto;
+    box-sizing: border-box;
+    white-space: normal;
+  }
+  [data-ik-mobile-leaves="active"] [data-ik-mobile-action] {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    inline-size: 100%;
+    min-block-size: 44px;
+    padding: 9px 8px;
+    font-size: 16px;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  [data-ik-mobile-action]:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  [data-ik-mobile-toolbar]:not([hidden]):not([aria-hidden="true"]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    align-items: center;
+  }
+  [data-ik-mobile-toolbar] > * {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+  [data-ik-mobile-form]:not([hidden]):not([aria-hidden="true"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    min-inline-size: 0;
+  }
+  [data-ik-mobile-field] {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  [data-ik-mobile-field] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    font-size: 16px;
+  }
+  [data-ik-mobile-dialog] {
+    box-sizing: border-box;
+    inline-size: min(calc(100% - 24px), 560px);
+    max-inline-size: calc(100% - 24px);
+    max-block-size: calc(100vh - 24px);
+    max-block-size: calc(100dvh - 24px);
+    overflow: auto;
+  }
+  [data-ik-mobile-records]:not([hidden]):not([aria-hidden="true"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    min-inline-size: 0;
+  }
+  [data-ik-mobile-record] {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+  [data-ik-mobile-savebar] {
+    padding-block-end: max(8px, env(safe-area-inset-bottom, 0px));
+  }
+}
+/* Respect existing hidden/authorization state; never show a hidden entry. */
+[data-ik-mobile-page] :is([data-ik-mobile-item], [data-ik-mobile-action], [data-ik-mobile-leaves], [data-ik-mobile-form], [data-ik-mobile-toolbar], [data-ik-mobile-records])[hidden] {
+  display: none !important;
+}

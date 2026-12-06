@@ -1,7 +1,8 @@
 /* Responsive presentation only. Bind these attributes to the actual native
    components after identifying their render contracts. No API or route changes.
    Mark only the currently active, authorized leaf navigation container. */
-@media (max-width: 767px) {
+/* Portrait phones and touch phones rotated to landscape. */
+@media (max-width: 767px), (max-width: 1024px) and (max-height: 500px) and (pointer: coarse) {
   [data-ik-mobile-page],
   [data-ik-mobile-content] {
     min-inline-size: 0;

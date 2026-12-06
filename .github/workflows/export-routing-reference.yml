@@ -1,0 +1,60 @@
+name: Export routing reference source for compatibility review
+on:
+  push:
+    branches: ['dev/318-nativerouting-mobile']
+    paths: ['.github/workflows/export-routing-reference.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Download pinned public reference release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          gh release download v1.0 --repo baby666666/test --pattern NativeRouting-1.0-Formal-AI-Rebuild.tar.gz
+          echo 'e5143e12fbc8eaccaeab89fae07b36c3b68714ccb19d74975b49d078e4ff40c5  NativeRouting-1.0-Formal-AI-Rebuild.tar.gz' | sha256sum -c -
+      - name: Collect selected functional source and unit tests only
+        run: |
+          cd "$RUNNER_TEMP"
+          python3 - <<'PY'
+          import tarfile, pathlib, json, hashlib, re
+          prefix='NativeRouting-1.0-Formal-AI-Rebuild/source/'
+          script_names={'wireguard.sh','stream_domain.sh','stream_ipport.sh','stream_layer7.sh','stream_updown.sh','stream_control.sh','native_dns_bind.sh','native_domain_engine.sh','native_exit_health.sh','native_ingress.sh','native_rules.sh','native_runtime.sh','native_shadow.sh','native_status.sh','wg_center_route.sh','wg_client_endpoint.sh','wg_native_direction.sh','wg_native_role.sh','wg_site.sh','wg_dns_split.sh','plugin_ctpanel.sh','plugin_pgstore.sh','plugins.sh','init_plugins.sh'}
+          output=pathlib.Path('routing-reference')
+          output.mkdir()
+          manifest={}
+          with tarfile.open('NativeRouting-1.0-Formal-AI-Rebuild.tar.gz','r:gz') as tf:
+              for m in tf:
+                  if not m.isfile() or not m.name.startswith(prefix) or m.size>2_000_000:
+                      continue
+                  rel=m.name[len(prefix):]
+                  p=pathlib.PurePosixPath(rel)
+                  if '..' in p.parts or p.is_absolute():
+                      continue
+                  script=rel.startswith('materials/firmware/port-3726/files/usr/ikuai/script/') and p.name in script_names
+                  web=rel.startswith('materials/web-src/src/') and p.suffix in {'.js','.css','.json','.vue'} and re.search(r'(?:wg-|ctpanel|router-time)',p.name)
+                  routing=rel.startswith('materials/web-src/routing/') and p.suffix in {'.js','.css','.json','.vue'}
+                  unit=rel.startswith('materials/web-src/tests/') and p.name in {'export-unit.js','export-backend-unit.py','wg-mobile-unit.js','wg-mobile-vue-unit.js'}
+                  if not (script or web or routing or unit): continue
+                  data=tf.extractfile(m).read()
+                  # Restrict exported files to text; do not include key material or signing/authorization tooling.
+                  if b'\x00' in data or b'-----BEGIN PRIVATE KEY-----' in data or b'-----BEGIN RSA PRIVATE KEY-----' in data: continue
+                  data.decode('utf-8')
+                  target=output/p
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  target.write_bytes(data)
+                  manifest[rel]=hashlib.sha256(data).hexdigest()
+          assert any(p.endswith('/wireguard.sh') for p in manifest)
+          (output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          print('Selected files:',len(manifest))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: routing-reference-functional-source
+          path: ${{ runner.temp }}/routing-reference/
+          retention-days: 1

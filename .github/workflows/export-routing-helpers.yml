@@ -1,0 +1,56 @@
+name: Export NativeRouting functional helpers and address planner tests
+on:
+  push:
+    branches: ['dev/318-nativerouting-mobile']
+    paths: ['.github/workflows/export-routing-helpers.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Download fixed reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          gh release download v1.0 --repo baby666666/test --pattern NativeRouting-1.0-Formal-AI-Rebuild.tar.gz
+          echo 'e5143e12fbc8eaccaeab89fae07b36c3b68714ccb19d74975b49d078e4ff40c5  NativeRouting-1.0-Formal-AI-Rebuild.tar.gz' | sha256sum -c -
+      - name: Collect routing helpers and tests only
+        run: |
+          cd "$RUNNER_TEMP"
+          python3 - <<'PY'
+          import tarfile,pathlib,json,hashlib,re
+          prefix='NativeRouting-1.0-Formal-AI-Rebuild/source/'
+          output=pathlib.Path('routing-helpers')
+          output.mkdir()
+          manifest={}
+          with tarfile.open('NativeRouting-1.0-Formal-AI-Rebuild.tar.gz','r:gz') as tf:
+              for m in tf:
+                  if not m.isfile() or not m.name.startswith(prefix) or m.size>2_000_000:
+                      continue
+                  p=pathlib.PurePosixPath(m.name[len(prefix):])
+                  if '..' in p.parts or p.is_absolute(): continue
+                  rel=str(p)
+                  helper=rel.startswith('materials/firmware/port-3726/files/') and p.suffix=='.lua' and re.search(r'^(?:wg_|native_)',p.name)
+                  test=rel.startswith('materials/tests/') and p.suffix in ('.py','.lua','.js') and re.search(r'^(?:wg-|routing-policy-|routing-order-|routing-exit-)',p.name)
+                  if not (helper or test):continue
+                  data=tf.extractfile(m).read()
+                  if b'\x00' in data or b'-----BEGIN PRIVATE KEY-----' in data or b'-----BEGIN RSA PRIVATE KEY-----' in data:continue
+                  data.decode('utf-8')
+                  target=output/p
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  target.write_bytes(data)
+                  manifest[rel]=hashlib.sha256(data).hexdigest()
+          assert any(p.endswith('/wg_address_config.lua') for p in manifest)
+          (output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          print('Selected helpers and tests:',len(manifest))
+          for p in sorted(manifest):print(p)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: routing-helpers-source
+          path: ${{ runner.temp }}/routing-helpers/
+          retention-days: 1

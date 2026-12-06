@@ -18,8 +18,9 @@ sizes = [(320,568),(375,667),(390,844),(430,932),(767,1024),
 with sync_playwright() as p:
     browser = getattr(p, args.browser).launch(headless=True)
     for width,height in sizes:
+        mobile = width <= 767 or (width,height) == (844,390)
         page = browser.new_page(viewport={"width":width,"height":height},
-                                has_touch=width <= 767)
+                                has_touch=mobile, is_mobile=mobile)
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.set_content(html)
@@ -27,7 +28,7 @@ with sync_playwright() as p:
         assert visible.count() == 10
         assert not page.get_by_text("无权限入口",exact=True).is_visible()
         assert not page.get_by_text("被原生权限样式隐藏的入口",exact=True).is_visible()
-        if width <= 767:
+        if mobile:
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             for button in visible.all():
                 box = button.bounding_box()
@@ -50,7 +51,7 @@ with sync_playwright() as p:
         page.locator("#open").click()
         dialog = page.locator("#dialog")
         assert dialog.is_visible() and dialog.bounding_box()["width"] <= width
-        if width <= 767:
+        if mobile:
             assert dialog.locator("input").evaluate("x=>getComputedStyle(x).fontSize") == "16px"
             dialog.locator("input").fill("example.test")
             assert dialog.locator("input").input_value() == "example.test"
@@ -60,7 +61,7 @@ with sync_playwright() as p:
         page.set_viewport_size({"width":390 if width > 767 else 844,
                                 "height":844 if width > 767 else 390})
         assert page.locator("#title").inner_text() == "WireGuard 设备配置及导出"
-        assert visible.count() == (11 if width <= 767 else 10)
+        assert visible.count() == (11 if mobile else 10)
         assert not page.get_by_text("无权限入口",exact=True).is_visible()
         assert not errors, errors
         print(f"{args.browser} {width}x{height}: PASS", flush=True)

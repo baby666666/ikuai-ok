@@ -1,0 +1,73 @@
+name: Test legacy firmware container reader
+on:
+  push:
+    branches: ['dev/318-nativerouting-mobile']
+    paths:
+      - '.github/workflows/test-legacy-container-reader.yml'
+      - 'dev/firmware-inspect/unpack_legacy.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  read-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing read-only parser dependencies
+        run: python -m pip install dissect.cstruct==4.6 dissect.util==3.22 dissect.extfs==3.14
+      - name: Get pinned input binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p reader-input/318 reader-input/3727
+          gh release download v4.0.318-plugins-localauth --repo baby666666/ikuai-ok --dir reader-input/318 --pattern '*.bin'
+          gh release download v1.0 --repo baby666666/test --dir reader-input/3727 --pattern '*.bin'
+      - name: Run unchanged 3.7.26 reader on reference and target containers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,os,subprocess,sys
+          from pathlib import Path
+          base=Path(os.environ['RUNNER_TEMP'])/'reader-input'
+          tool=Path('dev/firmware-inspect/unpack_legacy.py').resolve()
+          expected={'10001':'a6ce3517d335e3dc3c78fc14f35fecda5685ba7892b8ece9a86d5ce7bea22d88',
+                    '10002':'9925efc0b09f81cbf76822edaa4ab588634495197e50d87773572690845ea719'}
+          def digest(p):
+              with p.open('rb') as f:
+                  return hashlib.file_digest(f,'sha256').hexdigest()
+          files=sorted(base.glob('*/*.bin'))
+          assert len(files)==3, [p.name for p in files]
+          results=[]
+          for i,p in enumerate(files):
+              actual=digest(p)
+              if p.parent.name=='318':
+                  firmware_id=next(k for k in expected if ('ID'+k) in p.name)
+                  assert actual==expected[firmware_id]
+              out=base/('parsed-'+str(i))
+              proc=subprocess.run([sys.executable,str(tool),str(p),str(out)],capture_output=True,text=True,timeout=90)
+              info={'file':p.name,'sha256':actual,'reader_returncode':proc.returncode}
+              if proc.returncode:
+                  info['error']=proc.stderr.splitlines()[-1][:400] if proc.stderr else 'Unknown error'
+              else:
+                  header=json.loads((out/'header.json').read_text())
+                  info['header_version']=header.get('version')
+                  info['firmwareid']=header.get('firmwareid')
+                  info['outer_checks']=json.loads((out/'container-verification.json').read_text())
+                  info['boot_bytes']=(out/'boot.img').stat().st_size
+                  info['rootfs_bytes']=(out/'rootfs.encrypted').stat().st_size
+                  info['kernel_sha256']=digest(out/'vmlinuz')
+                  info['elf_bytes']=(out/'vmlinux').stat().st_size
+                  info['elf_sha256']=digest(out/'vmlinux')
+              results.append(info)
+              print('READ_ONLY_RESULT',json.dumps(info,ensure_ascii=False),flush=True)
+          assert all(x['reader_returncode']==0 for x in results), 'Legacy container reader failed for at least one input'
+          print('All legacy outer container reader tests passed; root filesystem remains encrypted. No firmware built, signed or modified.')
+          PY

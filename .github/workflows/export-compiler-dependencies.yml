@@ -1,0 +1,57 @@
+name: Export NativeRouting compiler dependencies
+on:
+  push:
+    branches: ['dev/318-nativerouting-mobile']
+    paths: ['.github/workflows/export-compiler-dependencies.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Fetch pinned reference release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh release download v1.0 --repo baby666666/test --pattern NativeRouting-1.0-Formal-AI-Rebuild.tar.gz
+          echo 'e5143e12fbc8eaccaeab89fae07b36c3b68714ccb19d74975b49d078e4ff40c5  NativeRouting-1.0-Formal-AI-Rebuild.tar.gz' | sha256sum -c -
+      - name: Collect reference compiler dependencies and data
+        run: |
+          cd "$RUNNER_TEMP"
+          python3 - <<'PY'
+          import tarfile,pathlib,json,hashlib,re
+          prefix='NativeRouting-1.0-Formal-AI-Rebuild/source/materials/firmware/port-3726/files/'
+          output=pathlib.Path('compiler-dependencies')
+          output.mkdir()
+          names={'domain_lib.lua','domain_allowlist.lua','encrypted_dns.lua'}
+          manifest={}
+          with tarfile.open('NativeRouting-1.0-Formal-AI-Rebuild.tar.gz','r:gz') as tf:
+              for m in tf:
+                  if not m.isfile() or not m.name.startswith(prefix) or m.size>32_000_000:
+                      continue
+                  p=pathlib.PurePosixPath(m.name[len(prefix):])
+                  if '..' in p.parts or p.is_absolute(): continue
+                  rel=str(p)
+                  helper=rel.startswith('usr/ikuai/script/') and p.name in names
+                  data=rel.startswith('usr/share/strict-routing/') and p.suffix in {'.json','.txt','.gz','.xz','.dat','.bin'}
+                  if not (helper or data):continue
+                  b=tf.extractfile(m).read()
+                  if b'-----BEGIN PRIVATE KEY-----' in b or b'-----BEGIN RSA PRIVATE KEY-----' in b:continue
+                  if helper:b.decode('utf-8')
+                  target=output/p
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  target.write_bytes(b)
+                  manifest[rel]=hashlib.sha256(b).hexdigest()
+          assert all('usr/ikuai/script/'+n in manifest for n in names),sorted(manifest)
+          (output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          for p in sorted(manifest):print(p)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compiler-dependencies
+          path: ${{ runner.temp }}/compiler-dependencies/
+          retention-days: 1

@@ -1,0 +1,69 @@
+name: Build NativeRouting runtime from pinned reference
+on:
+  push:
+    branches: ['dev/318-nativerouting-mobile']
+    paths: ['.github/workflows/build-native-runtime.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Fetch reference source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh release download v1.0 --repo baby666666/test --pattern NativeRouting-1.0-Formal-AI-Rebuild.tar.gz
+          echo 'e5143e12fbc8eaccaeab89fae07b36c3b68714ccb19d74975b49d078e4ff40c5  NativeRouting-1.0-Formal-AI-Rebuild.tar.gz' | sha256sum -c -
+      - name: Build verified functional source (not firmware)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python3 - <<'PY'
+          import hashlib,json,pathlib,subprocess,tarfile
+          root=pathlib.Path('runtime-build');root.mkdir()
+          src=root/'materials/native-src';src.mkdir(parents=True)
+          tests=root/'materials/tests';tests.mkdir(parents=True)
+          out=root/'bin';out.mkdir()
+          reports=root/'reports';reports.mkdir()
+          pre='NativeRouting-1.0-Formal-AI-Rebuild/source/'
+          with tarfile.open('NativeRouting-1.0-Formal-AI-Rebuild.tar.gz','r:gz') as t:
+              members={m.name:m for m in t.getmembers() if m.isfile()}
+              def get(rel):
+                  m=members[pre+rel];assert m.size<2_000_000
+                  data=t.extractfile(m).read()
+                  assert b'-----BEGIN PRIVATE KEY-----' not in data
+                  return data
+              sm=get('materials/native-src/SOURCE_MAP.json')
+              (src/'SOURCE_MAP.json').write_bytes(sm)
+              manifest=json.loads(sm)
+              results=[]
+              for e in manifest['entries']:
+                  name=pathlib.PurePosixPath(e['runtime_file']).name
+                  if name=='curl':continue
+                  for s in e['sources']:
+                      path=pathlib.PurePosixPath(s['path'])
+                      assert str(path.parent)=='materials/native-src'
+                      data=get(s['path'])
+                      assert hashlib.sha256(data).hexdigest()==s['sha256']
+                      (src/path.name).write_bytes(data)
+                  c=next(s['path'] for s in e['sources'] if s['path'].endswith('.c'))
+                  subprocess.run(['gcc','-O2','-static','-s','-pthread','-Wall','-Wextra',str(src/pathlib.PurePosixPath(c).name),'-o',str(out/name)],check=True)
+                  results.append({'name':name,'sha256':hashlib.sha256((out/name).read_bytes()).hexdigest(),'compiler':'host gcc static','status':'compiled, target ABI unverified'})
+              for name in ('native-dns-timeout-unit.py','native-dns-refusal-unit.py','native-dns-receive-unit.py'):
+                  (tests/name).write_bytes(get('materials/tests/'+name))
+              assert len(results)==8
+              (reports/'build.json').write_text(json.dumps({'scope':'host functional runtime only, no boot or signing','programs':results},indent=2)+'\n')
+          PY
+          CC='gcc -no-pie -D_DEFAULT_SOURCE' python3 runtime-build/materials/tests/native-dns-timeout-unit.py --report runtime-build/reports/dns-tests.json
+          file runtime-build/bin/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-runtime-development-components
+          path: ${{ runner.temp }}/runtime-build/
+          retention-days: 30

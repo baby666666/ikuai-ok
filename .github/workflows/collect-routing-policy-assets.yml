@@ -1,0 +1,53 @@
+name: Collect exact NativeRouting policy compiler assets
+on:
+  push:
+    branches: ['dev/318-nativerouting-mobile']
+    paths: ['.github/workflows/collect-routing-policy-assets.yml']
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Download reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh release download v1.0 --repo baby666666/test --pattern NativeRouting-1.0-Formal-AI-Rebuild.tar.gz
+          echo 'e5143e12fbc8eaccaeab89fae07b36c3b68714ccb19d74975b49d078e4ff40c5  NativeRouting-1.0-Formal-AI-Rebuild.tar.gz' | sha256sum -c -
+      - name: Collect exact policy assets without executing them
+        run: |
+          cd "$RUNNER_TEMP"
+          python3 - <<'PY'
+          import tarfile,pathlib,json,hashlib
+          prefix='NativeRouting-1.0-Formal-AI-Rebuild/source/materials/firmware/port-3726/files/'
+          dest=pathlib.Path('policy-assets')
+          dest.mkdir()
+          names={'domain_lib.lua','domain_allowlist.lua','encrypted_dns.lua','region_iplib.lua','region_custom.lua'}
+          mfest={}
+          with tarfile.open('NativeRouting-1.0-Formal-AI-Rebuild.tar.gz','r:gz') as tf:
+              for m in tf:
+                  if not m.isfile() or not m.name.startswith(prefix) or m.size>16_000_000:continue
+                  rel=m.name[len(prefix):]
+                  p=pathlib.PurePosixPath(rel)
+                  if '..' in p.parts or p.is_absolute():continue
+                  if not (rel.startswith('usr/ikuai/script/') and p.name in names or rel.startswith('usr/share/strict-routing/') and p.suffix in {'.frontcode','.delta','.json'}):continue
+                  data=tf.extractfile(m).read()
+                  if b'-----BEGIN PRIVATE KEY-----' in data or b'-----BEGIN RSA PRIVATE KEY-----' in data:continue
+                  out=dest/p
+                  out.parent.mkdir(parents=True,exist_ok=True)
+                  out.write_bytes(data)
+                  mfest[rel]=hashlib.sha256(data).hexdigest()
+          for kind in ('cn','foreign','cn-exact','foreign-exact'):
+              assert 'usr/share/strict-routing/'+kind+'.frontcode' in mfest
+          (dest/'manifest.json').write_text(json.dumps(mfest,indent=2)+'\n')
+          print('Collected',len(mfest),'policy dependencies')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: policy-assets
+          path: ${{ runner.temp }}/policy-assets/
+          retention-days: 1

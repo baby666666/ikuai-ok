@@ -1,0 +1,57 @@
+name: Collect NativeRouting runtime source
+on:
+  push:
+    branches: ['dev/318-nativerouting-mobile']
+    paths: ['.github/workflows/collect-runtime-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Fetch fixed reference package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh release download v1.0 --repo baby666666/test --pattern NativeRouting-1.0-Formal-AI-Rebuild.tar.gz
+          echo 'e5143e12fbc8eaccaeab89fae07b36c3b68714ccb19d74975b49d078e4ff40c5  NativeRouting-1.0-Formal-AI-Rebuild.tar.gz' | sha256sum -c -
+      - name: Collect functional runtime sources and host tests
+        run: |
+          cd "$RUNNER_TEMP"
+          python3 - <<'PY'
+          import tarfile,pathlib,json,hashlib,re
+          prefix='NativeRouting-1.0-Formal-AI-Rebuild/source/'
+          dest=pathlib.Path('runtime-source')
+          dest.mkdir()
+          names={'region_runtime.sh','domain_runtime.sh','domain_update.sh','region_iplib.sh','region_delete.sh','strict_runtime.sh'}
+          manifest={}
+          with tarfile.open('NativeRouting-1.0-Formal-AI-Rebuild.tar.gz','r:gz') as tf:
+              for m in tf:
+                  if not m.isfile() or not m.name.startswith(prefix) or m.size>2_000_000:continue
+                  rel=m.name[len(prefix):]
+                  p=pathlib.PurePosixPath(rel)
+                  if '..' in p.parts or p.is_absolute():continue
+                  native=rel.startswith('materials/native-src/') and len(p.parts)==3 and p.suffix in {'.c','.h','.json'}
+                  script=rel.startswith('materials/firmware/port-3726/files/usr/ikuai/script/') and p.name in names
+                  test=rel.startswith('materials/tests/') and p.suffix in {'.py','.c','.h','.lua','.js'} and re.search(r'^(dns-|native-|routing-|health-probe-)',p.name)
+                  if not (native or script or test):continue
+                  b=tf.extractfile(m).read()
+                  if b'\x00' in b or b'-----BEGIN PRIVATE KEY-----' in b or b'-----BEGIN RSA PRIVATE KEY-----' in b:continue
+                  b.decode('utf-8')
+                  f=dest/p
+                  f.parent.mkdir(parents=True,exist_ok=True)
+                  f.write_bytes(b)
+                  manifest[rel]=hashlib.sha256(b).hexdigest()
+          assert 'materials/native-src/nr_dns.c' in manifest
+          assert 'materials/native-src/SOURCE_MAP.json' in manifest
+          (dest/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          print('Selected',len(manifest),'files')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-runtime-source
+          path: ${{ runner.temp }}/runtime-source/
+          retention-days: 7

@@ -1,0 +1,24 @@
+name: WG role store compatibility regression
+on:
+  push:
+    branches: ['dev/318-nativerouting-mobile']
+    paths:
+      - 'dev/wg-role-318/**'
+      - '.github/workflows/test-wg-role-store.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install host Lua and SQLite test dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-binaries libsqlite3-0
+      - name: Run role planner and real SQLite store tests
+        run: |
+          texlua dev/wg-role-318/test_role.lua dev/wg-role-318/wg_role_318.lua
+          python3 dev/wg-role-318/host-test/run.py

@@ -6,25 +6,27 @@
 
 x86_64 Linux · UEFI · 至少 4 GB 内存 · 512 字节逻辑扇区。以 root 运行，核对目标盘后按提示重启。默认开启 WAN 管理，请先在隔离网络改密、限制管理来源。首次启动请等容器插件和助手加载完毕，再刷新管理页。
 
-### 10001 · 国内
+两种命令均从 GitHub Releases 下载镜像。设备无法访问 GitHub 时，请在其他电脑下载对应 ID 的离线 TAR.GZ。
+
+### 10001 · 国内脚本（CNB）
 
 ```bash
-curl -fL https://cnb.cool/bin456789/reinstall/-/git/raw/main/reinstall.sh -o reinstall.sh && bash reinstall.sh dd --img 'https://ghfast.top/https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10001_Build202611301429.img.gz'
+curl -fL https://cnb.cool/bin456789/reinstall/-/git/raw/main/reinstall.sh -o reinstall.sh && bash reinstall.sh dd --img 'https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10001_Build202611301429.img.gz'
 ```
 
-### 10001 · 国外
+### 10001 · GitHub 脚本
 
 ```bash
 curl -fL https://raw.githubusercontent.com/bin456789/reinstall/main/reinstall.sh -o reinstall.sh && bash reinstall.sh dd --img 'https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10001_Build202611301429.img.gz'
 ```
 
-### 10002 · 国内
+### 10002 · 国内脚本（CNB）
 
 ```bash
-curl -fL https://cnb.cool/bin456789/reinstall/-/git/raw/main/reinstall.sh -o reinstall.sh && bash reinstall.sh dd --img 'https://ghfast.top/https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10002_Build202611301429.img.gz'
+curl -fL https://cnb.cool/bin456789/reinstall/-/git/raw/main/reinstall.sh -o reinstall.sh && bash reinstall.sh dd --img 'https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10002_Build202611301429.img.gz'
 ```
 
-### 10002 · 国外
+### 10002 · GitHub 脚本
 
 ```bash
 curl -fL https://raw.githubusercontent.com/bin456789/reinstall/main/reinstall.sh -o reinstall.sh && bash reinstall.sh dd --img 'https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10002_Build202611301429.img.gz'

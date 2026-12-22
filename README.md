@@ -2,10 +2,10 @@
 
 ## 升级包和安装包
 
-| 固件 ID | 系统升级 | 一键安装镜像 | 离线整盘安装 |
-| --- | --- | --- | --- |
-| 10001 | [下载 BIN](https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10001_Build202611301429.bin) | [IMG.GZ](https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10001_Build202611301429.img.gz) | [TAR.GZ](https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10001_Build202611301429.tar.gz) |
-| 10002 | [下载 BIN](https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10002_Build202611301429.bin) | [IMG.GZ](https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10002_Build202611301429.img.gz) | [TAR.GZ](https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10002_Build202611301429.tar.gz) |
+| 固件 ID | 系统升级 | 一键安装镜像 |
+| --- | --- | --- |
+| 10001 | [下载 BIN](https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10001_Build202611301429.bin) | [IMG.GZ](https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10001_Build202611301429.img.gz) |
+| 10002 | [下载 BIN](https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10002_Build202611301429.bin) | [IMG.GZ](https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10002_Build202611301429.img.gz) |
 
 **升级只选与设备 ID 一致的 BIN，下载后可直接在固件升级页选择。** 两份 BIN 均与上一版菜单修订版完全相同。请先备份配置和容器数据，勿跨 ID 刷写。
 
@@ -13,23 +13,23 @@
 
 ## 国内一键安装
 
-**仅用于全新安装，会清空目标盘。** 在 x86_64 Linux 的 root 交互终端中复制对应 ID 的一整行。使用 UEFI、512 字节逻辑扇区、至少 4 GB 内存，准备 Bash 4 以上、curl、sha256sum 和 120 MiB 临时空间。
+**仅用于全新安装，会清空目标盘。** 请先备份并核对目标盘。在 x86_64 Linux 的 root 交互终端复制对应 ID 的一整行。使用 UEFI、512 字节逻辑扇区、至少 4 GB 内存，准备 Bash 4 以上、curl 和 sha256sum。
+
+国内和国外都使用 [bin456789/reinstall](https://github.com/bin456789/reinstall)。国内命令下载[已核对的 GitHub 原版脚本](https://github.com/bin456789/reinstall/blob/f34723233e315b88db0e8e79bd830740743f8bc0/reinstall.sh)，依次尝试两条加速线路和直连。脚本和镜像均通过 SHA-256 校验后，直接运行 `reinstall.sh dd`。上游参数 `--force-cn` 跳过外部定位，后续引导文件由安装器使用国内源下载。
 
 ### 10001 · 国内
 
 ```bash
-(id=10001; f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; for p in https://gh-proxy.com/ https://gh-proxy.org/ ''; do if curl -qfsSL --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 45 --max-filesize 65536 -o "$f" "${p}https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/install-cn.sh" && printf '%s  %s\n' de3cfa326174384dc72c5d59f42d066d1e82ed2b2364893be7933c64310e7ae1 "$f" | sha256sum -c -; then bash "$f" "$id"; exit $?; fi; done; echo '安装脚本下载或校验失败，请使用离线包。' >&2; exit 1)
+(set -o pipefail; for p in https://gh-proxy.com/ https://gh-proxy.org/ ''; do img="${p}https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10001_Build202611301429.img.gz"; curl -qfL --connect-timeout 10 --max-time 60 "${p}https://raw.githubusercontent.com/bin456789/reinstall/f34723233e315b88db0e8e79bd830740743f8bc0/reinstall.sh" -o reinstall.sh && echo 'b7d63b59f95ea8ec1f62ee83bf25e91630bae4ad1294de44bcb9ae3c7d5e0033  reinstall.sh' | sha256sum -c - || continue; curl -qfL --connect-timeout 10 --max-time 1200 -A Wget/1.21.4 "$img" | sha256sum | grep -q '^027e802ccfa1ccf1a39c95f113e8fd8954244e880a2e59202ea8e182bae1925c ' || continue; bash reinstall.sh dd --force-cn --img "$img"; exit $?; done; echo '下载或校验失败，安装已停止。' >&2; exit 1)
 ```
 
 ### 10002 · 国内
 
 ```bash
-(id=10002; f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; for p in https://gh-proxy.com/ https://gh-proxy.org/ ''; do if curl -qfsSL --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 45 --max-filesize 65536 -o "$f" "${p}https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/install-cn.sh" && printf '%s  %s\n' de3cfa326174384dc72c5d59f42d066d1e82ed2b2364893be7933c64310e7ae1 "$f" | sha256sum -c -; then bash "$f" "$id"; exit $?; fi; done; echo '安装脚本下载或校验失败，请使用离线包。' >&2; exit 1)
+(set -o pipefail; for p in https://gh-proxy.com/ https://gh-proxy.org/ ''; do img="${p}https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/iKuai8_x64_4.0.318_ID10002_Build202611301429.img.gz"; curl -qfL --connect-timeout 10 --max-time 60 "${p}https://raw.githubusercontent.com/bin456789/reinstall/f34723233e315b88db0e8e79bd830740743f8bc0/reinstall.sh" -o reinstall.sh && echo 'b7d63b59f95ea8ec1f62ee83bf25e91630bae4ad1294de44bcb9ae3c7d5e0033  reinstall.sh' | sha256sum -c - || continue; curl -qfL --connect-timeout 10 --max-time 1200 -A Wget/1.21.4 "$img" | sha256sum | grep -q '^5a33fa06c2adeaaac895c959e4eabe296cf5d9cbe6670d4106ad03fe0b469c9a ' || continue; bash reinstall.sh dd --force-cn --img "$img"; exit $?; done; echo '下载或校验失败，安装已停止。' >&2; exit 1)
 ```
 
-命令会校验[国内安装脚本](https://github.com/baby666666/ikuai-ok/releases/download/v4.0.318-docker-direct/install-cn.sh)，使用 CNB 获取安装程序，依次尝试两条加速线路和直连。镜像首段及全量校验均通过后才会调用安装程序。只测试下载时，把命令中的 `bash "$f" "$id"` 改为 `bash "$f" "$id" --check`。
-
-请核对目标盘和启动方式。这两版使用 MBR 分区表，部分 UEFI 主机会收到启动兼容性提示。不能确认兼容时请停止。上游[安装器](https://github.com/bin456789/reinstall)重启后会从选中地址再次下载镜像，届时不会重新选线或复核完整摘要。加速线路由第三方提供，网络不稳定或不信任来源时请使用离线包。
+预检会读取完整镜像，无需另存镜像。安装器在重启后从选定地址重新下载，不会重新选线或复核整包摘要。请仅在信任该线路且重启后网络可用时使用。两版镜像使用 MBR 分区表，遇到 UEFI 兼容性提示且不能确认时请停止。
 
 ## GitHub 直连安装
 

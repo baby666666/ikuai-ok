@@ -9,7 +9,9 @@
 
 **升级只选与设备 ID 一致的 BIN，下载后可直接在固件升级页选择。** 两份 BIN 均与上一版菜单修订版完全相同。请先备份配置和容器数据，勿跨 ID 刷写。
 
-已有菜单修订版无需重复刷机。要更新 Docker 入口，在「插件管理 → 插件市场 → 手动安装插件」安装 [Docker 安装助手 1.0.3](https://baby666666.github.io/plugins_v4/ipk/plugin-dockerentry-x86_64-v1.0.3-Build202612221625.ipk)，然后刷新整个管理页面。已有 Docker 容器 1.1.26 可直接使用。尚未安装时，打开「扩展服务 → Docker」，按提示安装或选择 [本地容器 IPK](https://baby666666.github.io/plugins_v4/ipk/plugin-docker-x86_64-v1.1.26-Build202612162030.ipk)。
+**修复 Docker「前往设置」404，无需重刷。** 10001、10002 的安装镜像预装了旧版插件。请先备份配置和容器数据，在「插件管理 → 插件市场」更新软件源，安装或更新 [Docker 安装助手 1.0.4](https://baby666666.github.io/plugins_v4/ipk/plugin-dockerentry-x86_64-v1.0.4-Build202612221940.ipk) 并整页刷新。停用容器和 Docker 服务后，从「插件管理」打开助手，点「更新 Docker」，或选择 [Docker 容器 1.1.27 本地 IPK](https://baby666666.github.io/plugins_v4/ipk/plugin-docker-x86_64-v1.1.27-Build202612221940.ipk)。更新后刷新管理页。只更新助手不会修复旧链接。
+
+没有工作盘时，点「前往设置」进入「系统管理 → 磁盘管理 → 磁盘分区」。已有普通存储分区可直接在 Docker「服务设置」选择，请勿格式化有数据的盘。设置好工作盘并开启服务后，返回应用市场重新选择应用。
 
 ## 国内一键安装
 
